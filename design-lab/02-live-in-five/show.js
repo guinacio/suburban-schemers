@@ -231,7 +231,7 @@
       const phase = q < A ? 'blank' : q < C ? 'said' : q < Z ? 'fall' : 'zero';
       if (f.dataset.phase !== phase) f.dataset.phase = phase;
       if (phase === 'blank') {
-        f.classList.toggle('s1', q > 260); f.classList.toggle('s2', q > 560);
+        f.classList.toggle('s0', q > -H * .7); f.classList.toggle('s1', q > 260); f.classList.toggle('s2', q > 560);
         if (q > -mark && !roller.held) dead += dt / 1000;
       } else {
         const w = Math.max(6, box.G - box.inset - (phone.matches ? 24 * clamp(P / 60, .7, 1) : W * .055 * clamp(P / 60, .3, 1)));
@@ -267,7 +267,7 @@
       // which scenes are on, which theme
       let theme = 'blue', current = parts[0];
       for (const s of parts) {
-        if (s.scene) { const soft = s.el === air || s.el === left, on = y >= s.y - (soft ? H : 1) && y < s.end; if (s.on !== on) { s.on = on; s.el.classList.toggle('on', on); } }
+        if (s.scene) { const soft = s.el === air || s.el === left, on = y >= s.y - (soft ? H : 1) && y < s.end - 1; if (s.on !== on) { s.on = on; s.el.classList.toggle('on', on); } }
         if (y + (s.scene ? 1 : mark) >= s.y) { theme = s.el.dataset.theme || 'blue'; current = s; }
       }
       if (document.body.dataset.theme !== theme) document.body.dataset.theme = theme;
@@ -290,7 +290,7 @@
     }
 
     function speed(y) {
-      const base = pitch * (phone.matches ? 1.8 : 1.52), a = part(air), q = y - a.y;
+      const base = pitch * (phone.matches ? 2.1 : 1.82), a = part(air), q = y - a.y;
       if (q >= 0 && y < a.end) {
         if (q < A) return A / 13;
         if (q < C) return answer.kind === 'yes' ? 150 : 210;
