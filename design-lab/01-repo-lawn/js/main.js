@@ -219,5 +219,6 @@
     E.canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); location.reload(); });
     RL.debug = { spent: spent, gaps: function () { return gaps.slice(); }, A: A, L: L, E: E, N: N, q: function () { return q; } };
   }
-  doc.fonts.load('400 200px "Dela Gothic One"', 'NICELAWN0VOTE').then(boot, boot);
+  /* both faces are painted into canvases once, at boot, so both have to be here first */
+  Promise.all([doc.fonts.load('400 200px "Dela Gothic One"', 'NICELAWN0VOTE'), doc.fonts.load('800 76px "National Park"', '$4.99 KEEP OFF')]).then(boot, boot);
 })(window.RL);

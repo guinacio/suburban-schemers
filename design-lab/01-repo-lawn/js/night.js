@@ -137,7 +137,7 @@ window.RL = window.RL || {};
     A.cup = [210, 0, 120, 120]; k.fillStyle = '#e8eae2'; k.beginPath(); k.arc(270, 60, 56, 0, 7); k.fill(); k.fillStyle = '#0b0f0a'; k.beginPath(); k.arc(270, 62, 47, 0, 7); k.fill();
     /* price tag */
     A.tag = [340, 0, 300, 170]; k.fillStyle = '#f6f5ee'; k.beginPath(); k.moveTo(344, 85); k.lineTo(392, 6); k.lineTo(634, 6); k.lineTo(634, 164); k.lineTo(392, 164); k.closePath(); k.fill();
-    k.fillStyle = '#1c1d18'; k.beginPath(); k.arc(384, 85, 9, 0, 7); k.fill(); k.font = '800 76px "National Park"'; k.fillText('$4.99', 520, 92); k.font = '700 30px "National Park"'; k.fillText('PER SQUARE', 518, 136);
+    k.fillStyle = '#1c1d18'; k.beginPath(); k.arc(376, 85, 12, 0, 7); k.lineWidth = 4; k.strokeStyle = '#8d8f86'; k.stroke(); k.fillStyle = '#2f5a3c'; k.fill(); k.fillStyle = '#1c1d18'; k.font = '800 76px "National Park"'; k.fillText('$4.99', 515, 92); k.font = '700 30px "National Park"'; k.fillText('PER SQUARE', 515, 136);
     /* sign */
     A.sign = [650, 0, 250, 260]; k.fillStyle = '#c9b48b'; k.fillRect(765, 120, 20, 140); k.fillStyle = '#f7f6f0'; k.fillRect(652, 4, 246, 128); k.fillStyle = '#1c1d18'; k.font = '800 44px "National Park"'; k.fillText('KEEP OFF', 775, 58); k.font = '700 34px "National Park"'; k.fillText('thank you', 775, 104);
     /* stone */
@@ -260,8 +260,8 @@ window.RL = window.RL || {};
     var cy = RL.mix(H / 2, N.cy, RL.clamp((z - 1) / (N.zoom - 1 || 1), 0, 1));
     return {
       uView: [W, H], uCam: [W / 2, cy, z], uEye: [W / 2, cy + D * .5, D], uNoise: N.E.noise, uMask: N.mask, uMaskR: [N.x0, N.y0, N.gw, N.gh], uS: N.S / z, uThick: N.thick, uPx: N.E.px,
-      uSun: RL.norm(d < .02 ? [.35, -.55, .75] : [-.62, -.50, .50]), uSunC: d < .02 ? [.050, .085, .105] : mix3([.0, .0, .0], [2.75, 2.42, 1.90], RL.smooth(.1, 1, d)), uSky: mix3([.022, .042, .050], [.27, .38, .50], RL.smooth(0, .9, d)),
-      uTorch: [T.x, T.y, (N.tall ? 74 : 150 * Math.max(.8, N.L.S)), 2.35 * T.on * (1 - RL.smooth(0, .4, d))], uTorchP: [W / 2 + (T.x - W / 2) * .35, H * 1.12, N.tall ? 260 : 430], uTorchC: [1.0, .90, .70],
+      uSun: RL.norm(d < .02 ? [.35, -.55, .75] : [-.62, -.50, .50]), uSunC: d < .02 ? [.105, .170, .205] : mix3([.0, .0, .0], [2.75, 2.42, 1.90], RL.smooth(.1, 1, d)), uSky: mix3([.040, .072, .086], [.27, .38, .50], RL.smooth(0, .9, d)),
+      uTorch: [T.x, T.y, (N.tall ? 92 : 205 * Math.max(.8, N.L.S)), 2.5 * T.on * (1 - RL.smooth(0, .4, d))], uTorchP: [W / 2 + (T.x - W / 2) * .35, H * 1.12, N.tall ? 260 : 430], uTorchC: [1.0, .90, .70],
       uFence: [0, 0, 1, 0], uFly: N.fly || new Float32Array(8), uLet: [.70, .71], uMow: N.mow > 0 ? 1 : 0, uFront: [N.x0 - 14 + (N.mow || 0) * (N.gw + 28), 7], uWater: 0,
       uRa: [0, 0, 0, 0], uRb: [0, 0, 0, 0], uRv: [0, 0, 0, 0], uAx: [1, 0], uDusk: [1e6, 2e6, 0, 0], uTint: [1, 1, 1], uTh: 13 * N.S
     };
