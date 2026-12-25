@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nice Lawn. An unofficial fan page for Fun with Dick and Jane (2005)</title>
+<meta name="description" content="Kindly &amp; Sons, Landscapers, have come for the Harpers' lawn. They are terribly sorry about it.">
+<meta name="theme-color" content="#24441a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232a1b12' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2386a832' d='M3 3h12v12H3z'/%3E%3Cpath fill='%231f6426' d='M17 3h12v12H17z'/%3E%3Cpath fill='%2325bd5c' d='M3 17h12v12H3z'/%3E%3Cpath fill='%23ff2f87' d='M19 17h9l-3 4 3 4h-7v5h-2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.className = 'js' + (matchMedia('(prefers-reduced-motion: reduce)').matches ? ' still' : '');</script>
+</head>
+<body>
+
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <symbol id="flag" viewBox="0 0 170 200">
+    <path fill="#000" fill-opacity=".45" d="M22 146 L104 192 C112 184 124 194 136 184 L166 199 C152 210 140 200 128 208 L106 194 Z"/>
+    <path d="M22 147 L106 194" stroke="#000" stroke-opacity=".45" stroke-width="4" fill="none"/><path d="M22 147 L26 6" stroke="#aeb4ac" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+    <path d="M26 6 C44 -2 58 15 76 8 C88 4 94 8 101 7 L98 52 C86 56 78 48 66 53 C50 60 40 47 25 54 Z" fill="#ff2f87"/>
+    <path d="M58 9 C56 24 57 40 55 55 C46 57 38 48 25 54 L26 6 C40 0 48 6 58 9Z" fill="#d81468" opacity=".55"/>
+  </symbol>
+</svg>
+
+<main>
+
+  <!-- 1. The lawn, and its collection -->
+  <section id="lawn" class="scene" aria-labelledby="mown">
+    <div class="stage" id="stage-a">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <canvas class="plate" id="still-lawn" aria-hidden="true"></canvas>
+      <h1 id="mown" class="sr">Nice lawn</h1>
+
+      <div class="notice" id="notice">
+        <i class="stake"></i>
+        <p class="notice-to">To Mr. and Mrs. Harper,<br><cite>Fun with Dick and Jane</cite>, 2005</p>
+        <p class="notice-main">We have come for the lawn.</p>
+        <p>Please scroll when you are ready. We can wait.</p>
+        <p class="notice-from">With apologies,<br> <b>Kindly &amp; Sons</b>, Landscapers</p>
+      </div>
+
+      <canvas class="plate" id="still-roll" aria-hidden="true"></canvas>
+      <p class="tag shown" id="tag-roll">The lawn, going. We are so sorry about this part.</p>
+      <canvas class="plate" id="still-bare" aria-hidden="true"></canvas>
+      <div class="under" id="under">
+        <p class="sr">The lawn has been rolled up. Raked into the bare soil, one word is left: nice.</p>
+        <figure class="quote">
+          <blockquote>&ldquo;Our lawn was repossessed today.&rdquo;</blockquote>
+          <figcaption><b>Jane Harper</b>, on finding out. <span>We do apologise for the word. It is the one on the form.</span></figcaption>
+        </figure>
+        <i class="prop" data-prop="gun"></i>
+        <p class="tag" id="tag-gun">One squirt gun, the boy&rsquo;s. Mr. Harper asked if he could hang on to it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. What the ground said -->
+  <section id="yard" class="ground" aria-label="The bare yard">
+    <i class="path" data-path aria-hidden="true"></i>
+    <div class="grid">
+      <p class="note intro">While we were down here we found out how it happened. We hope that is all right.</p>
+
+      <h2 class="say s1">Dick Harper was made Vice President of Communications at Globodyne. Jane, his wife, gave up her job on the strength of it.</h2>
+
+      <div class="flag f1"><svg aria-hidden="true"><use href="#flag"/></svg><p>This is Globodyne as Dick sat down for a live television interview.</p></div>
+
+      <p class="note n1">It came out on the air that the chief executive, Jack McCallister, had quietly sold 80 percent of his shares. Nobody had thought to mention it to Dick.</p>
+
+      <i class="prop" data-prop="sign"></i>
+      <p class="tag" id="tag-sign">One sign, left over from the election. Nobody has asked for it back.</p>
+
+      <p class="note n2">Mr. McCallister had to leave. He took the helicopter.</p>
+
+      <div class="flag f2"><svg aria-hidden="true"><use href="#flag"/></svg><p>This is Globodyne as Dick stood up.</p></div>
+      <i class="zero" data-rake="0"></i>
+
+      <p class="say s2">The Harpers&rsquo; savings were all in Globodyne stock. So were everybody&rsquo;s pensions.</p>
+      <p class="say big s3">Their house is now worth less than they owe on it. A house is heavy, so we were sent for the lawn.</p>
+    </div>
+
+    <div class="work">
+      <h2 class="say">They did look for work.</h2>
+      <ol class="stones">
+        <li><p>Dick applied for a post, along with a hundred other men in his suit.</p></li>
+        <li><p>He greeted customers at KostMart, until the incident with a customer.</p></li>
+        <li><p>Jane taught a fitness class. The client is recovering.</p></li>
+        <li><p>She lent her face to a cosmetics trial. It swelled. We did not stare.</p></li>
+      </ol>
+    </div>
+
+    <div class="evening">
+      <i class="prop" data-prop="collar"></i>
+      <p class="tag" id="tag-collar">One shock collar, the dog&rsquo;s. Still on, as we discovered.</p>
+      <div class="receipt" role="group" aria-label="Receipt, customer copy">
+        <p class="r-head">Kindly &amp; Sons, Landscapers<br><span>Customer&rsquo;s copy</span></p>
+        <dl>
+          <div><dt>Lawn, front, 1</dt><dd>collected</dd></div>
+          <div><dt>&ldquo;Nice&rdquo;, 1</dt><dd>left with you</dd></div>
+          <div><dt>Dandelions, 5</dt><dd>collected in error</dd></div>
+          <div><dt>Worm, 1</dt><dd>apologised to</dd></div>
+        </dl>
+        <p>Reason for repossession (we are so sorry): payment.</p>
+        <p>Customer&rsquo;s remarks: <q>I didn&rsquo;t know they could do that.</q></p>
+        <p>Our remarks: Nor did we. We looked it up.</p>
+      </div>
+      <p class="say last">We locked the van at six and went home.</p>
+    </div>
+  </section>
+
+  <!-- 3. Two in the morning -->
+  <section id="night" class="scene" aria-labelledby="two">
+    <div class="stage" id="stage-b">
+      <canvas class="plate" id="still-night" aria-hidden="true"></canvas>
+      <div class="dark" id="dark">
+        <div class="hours"><h2 id="two">2 a.m.</h2>
+        <p id="ask">The neighbours have been kind enough to tell us the rest. <b>Take a square of somebody&rsquo;s lawn.</b></p></div>
+        <div class="plots" id="plots">
+          <div class="plot" data-plot="putting" role="group" aria-label="Number 9, the putting green"><p><b>Number 9.</b> <span>He putts.</span></p></div>
+          <div class="plot" data-plot="fussy" role="group" aria-label="Number 11, the perfect lawn"><p><b>Number 11.</b> <span>He uses scissors.</span></p></div>
+          <div class="plot" data-plot="plastic" role="group" aria-label="Number 15, the plastic lawn"><p><b>Number 15.</b> <span>Plastic. The price is still on.</span></p></div>
+          <div class="plot" data-plot="grave" role="group" aria-label="The graveyard"><p><b>The graveyard.</b> <span>We are sorry about this one.</span></p></div>
+        </div>
+        <p class="tally" id="tally"><span id="count" role="status">12 squares to go.</span> <span class="lazy">Or keep scrolling. Dick will manage.</span></p>
+      </div>
+      <canvas class="plate" id="still-morning" aria-hidden="true"></canvas>
+      <p class="sr">By morning the yard is green again. Mown across twelve squares of four different lawns, one with a golf flag still in it and one with part of a gravestone, are the words: nice lawn.</p>
+    </div>
+  </section>
+
+  <!-- 4. A letter, and the label -->
+  <section id="after" class="ground" aria-labelledby="morning">
+    <div class="letter" data-path>
+      <h2 id="morning">Good morning.</h2>
+      <p class="lead">We passed the house on our round and noticed that you have a lawn again. It is a very nice lawn. It appears to be four.</p>
+      <p>After the lawn, the Harpers went into robbery. They began with the squirt gun, and they were considerate about it. Old ladies were helped to their cars.</p>
+      <p>Then they called on Mr. McCallister. The next day, on live television, he read out a statement that Dick had handed him. He was giving $400 million to the Globodyne employees&rsquo; pension fund.</p>
+      <p>It left him with $2,238.04. We have been through our price list, and we do not have a lawn at that price. We are so sorry.</p>
+      <p class="sign-off">Yours faithfully,<br><b>Kindly &amp; Sons</b>, Landscapers</p>
+      <p><a href="#lawn">Have it collected again</a></p>
+    </div>
+    <div class="bed-wrap"><i class="bed" aria-hidden="true"></i><p class="tag" id="tag-bed">Your dandelions, five. They should never have been in the van.</p>
+    <footer class="label">
+      <p class="label-name">Fun with Dick and Jane</p>
+      <dl>
+        <div><dt>Planted</dt><dd>2005</dd></div>
+        <div><dt>Grower</dt><dd>Dean Parisot, director</dd></div>
+        <div><dt>Flowers</dt><dd>Jim Carrey, T&eacute;a Leoni</dd></div>
+        <div><dt>Height</dt><dd>91 minutes</dd></div>
+      </dl>
+      <p class="label-small">Unofficial fan page. Not affiliated with or endorsed by the film&rsquo;s makers or rights holders.</p>
+    </footer></div>
+  </section>
+
+</main>
+
+<script defer src="js/gl.js"></script>
+<script defer src="js/shaders.js"></script>
+<script defer src="js/engine.js"></script>
+<script defer src="js/lawn.js"></script>
+<script defer src="js/props.js"></script>
+<script defer src="js/night.js"></script>
+<script defer src="js/painter.js"></script>
+<script defer src="js/main.js"></script>
+</body>
+</html>
