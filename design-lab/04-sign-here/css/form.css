@@ -36,6 +36,7 @@ main{position:relative}
 .f-form{left:482px;top:416px;font:600 7.2px/1 Zalando,sans-serif;letter-spacing:.09em;text-transform:uppercase}
 .f-form span{margin-left:1.6em}
 .f-words{left:1094px;top:584px;font:italic 400 20px/1.16 CaslonC,serif;letter-spacing:.005em;white-space:pre-line}
+.f-by{left:314px;top:409px;font:italic 400 10.6px/1 CaslonC,serif;letter-spacing:.02em}
 .f-comma{left:606px;top:164px;font:italic 400 9.6px/1 CaslonC,serif;letter-spacing:.02em}
 .f-zeros{left:1190px;top:391px;font:italic 400 9.6px/1 CaslonC,serif;letter-spacing:.02em}
 .f-line{left:480px;top:480px;width:560px;height:30px}
@@ -282,6 +283,7 @@ table{border-collapse:collapse;width:100%}
 .port .f-serial2{display:none}
 .port .f-form{left:105px;top:1080px;font-size:12.5px;letter-spacing:.03em}
 .port .f-form span{margin-left:.8em}
+.port .f-by{left:340px;top:1051px;font-size:14.8px}
 .port .f-comma,.port .f-zeros{left:568px;width:150px;white-space:normal;font-size:19px;line-height:1.1}
 .port .f-comma{top:852px}.port .f-zeros{top:946px}
 .port .f-line{left:120px;top:1155px}
