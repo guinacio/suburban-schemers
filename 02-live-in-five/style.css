@@ -100,7 +100,7 @@ ins { text-decoration: none; }
 .live .blank { left: var(--L); right: 27vw; top: calc(var(--mark) - calc(var(--u) * 9)); height: calc(var(--u) * 18); }
 .mirror { position: absolute; inset: 0; display: flex; align-items: center; white-space: pre; font-size: calc(var(--u) * 17); line-height: 1; font-variation-settings: "wdth" 125, "wght" 800; pointer-events: none; }
 .caret { width: .13em; height: .9em; background: var(--ink); }
-.live .caret { animation: blink 1.06s steps(1) infinite; }
+.live .caret { animation: blink 1.06s steps(1) infinite; } .live .frame:not(.s0) .caret { visibility: hidden; }   /* not until it has cleared the Hold button */
 .typed:not(:empty) + .caret { margin-left: .05em; }
 @keyframes blink { 50% { opacity: 0; } }
 .blank input { position: absolute; inset: 0; width: 100%; opacity: 1; color: transparent; caret-color: transparent; font-size: 40px; cursor: text; }
@@ -224,6 +224,7 @@ ins { text-decoration: none; }
 .print, .print body { background: #fff; }
 .print body { --field: var(--white); --ink: var(--blue); }
 .print :is(.wall, .rig, .num, .hy, .n1) { display: none; }
+@media (min-width: 700px) { .print .roll { hyphens: none; } }   /* the printed page is wide enough for whole words */
 .print .slate { display: flex; justify-content: space-between; gap: 2vw; padding: 1.7vw 3vw 0 1.7vw; font-size: var(--small); line-height: 1.25; font-variation-settings: "wdth" 88, "wght" 500; }
 .print .slate p:first-child { font-variation-settings: "wdth" 88, "wght" 800; }
 .print .roll { position: relative; padding: 0 5.5vw 0 var(--L); margin-top: 7.4vw; }
@@ -265,7 +266,7 @@ ins { text-decoration: none; }
   .live #open .slug { position: absolute; top: calc(var(--pitchb) * 2.14); left: 65vw; width: 27vw; }
   .live #open .slug b { display: none; }
   .live .big .ln:nth-child(4) { margin-top: .075em; }
-  .live .floor.ask { font-size: 13vw; max-width: none; margin-right: 34px; }
+  .live .floor.ask { font-size: 12.4vw; max-width: none; margin-right: 58px; }
   .live .roll .floor { margin-right: 34px; }
 
   .live .mark { border-width: 9px; margin-top: -9px; } .live .mark.l { left: 2px; border-left-width: 13px; } .live .mark.r { border-right-width: 13px; }
