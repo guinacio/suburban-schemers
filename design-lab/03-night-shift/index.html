@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Night Shift: nine cameras on Dick and Jane</title>
+<meta name="description" content="You are the night guard with nine cameras, and the same couple is robbing everything on the wall, badly. An unofficial fan page for Fun with Dick and Jane (2005).">
+<meta name="theme-color" content="#c8c3b2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23c8c3b2' d='M0 0h16v16H0z'/%3E%3Cpath fill='%231b1b18' d='M1 2h4v3H1zM6 2h4v3H6zM11 2h4v3h-4zM1 6h4v3H1zM11 6h4v3h-4zM1 10h4v3H1zM6 10h4v3H6zM11 10h4v3h-4z'/%3E%3Cpath fill='%23e08a2c' d='M6 6h4v3H6z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>
+/* The desk needs WebGL 2 on a graphics chip. Without it (or without scripts) this page is the guard's log, complete, on paper.
+   Where WebGL is only emulated by the processor the wall would crawl, so the paper offers a button instead. #cameras skips the question. */
+(function (h) {
+  try {
+    var gl = document.createElement('canvas').getContext('webgl2'), x, r;
+    if (!gl) return;
+    r = String(gl.getParameter(gl.RENDERER)); x = /^WebKit/.test(r) && gl.getExtension('WEBGL_debug_renderer_info'); if (x) r = String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL));
+    h.className = /swiftshader|llvmpipe|basic render|software/i.test(r) && location.hash !== '#cameras' ? 'slow' : 'live';
+  } catch (e) {}
+})(document.documentElement);
+</script>
+</head>
+<body>
+<main>
+<section class="tape" aria-label="The night of the tape, nine in the evening to five in the morning">
+<div class="desk">
+  <p class="name" aria-hidden="true"><b>Night Shift</b><span>Regarding Dick and Jane</span></p>
+
+  <div class="wall" role="group" aria-label="Nine security cameras. Arrow keys move between them, Enter enlarges one, Escape goes back.">
+    <canvas aria-hidden="true"></canvas>
+    <button type="button" class="mon" data-name="ELEVATOR"></button>
+    <button type="button" class="mon" data-name="PARKING LOT"></button>
+    <button type="button" class="mon" data-name="STAIRS"></button>
+    <button type="button" class="mon" data-name="STORE"></button>
+    <button type="button" class="mon" data-name="YARD"></button>
+    <button type="button" class="mon" data-name="BANK"></button>
+    <button type="button" class="mon" data-name="HEAD SHOP"></button>
+    <button type="button" class="mon" data-name="COFFEE"></button>
+    <button type="button" class="mon" data-name="7TH GREEN"></button>
+    <div class="big" hidden><span class="tag"></span><span class="stamp"></span><button type="button" class="back">Back to the wall</button></div>
+  </div>
+
+  <div class="deck">
+    <div class="counter">
+      <p class="lamp"><i></i><span>Tape</span></p>
+      <p class="clock" role="timer" aria-label="Time on the tape">21:00</p>
+      <div class="keys">
+        <button type="button" class="key prev" aria-label="Previous incident"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5h2v12H5zM17 5v12l-9-6z"/></svg></button>
+        <button type="button" class="key play"><svg viewBox="0 0 22 22" aria-hidden="true"><path class="p" d="M6 4l12 7-12 7z"/><path class="s" d="M5 5h12v12H5z"/></svg><span>Play</span></button>
+        <button type="button" class="key next" aria-label="Next incident"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M15 5h2v12h-2zM5 5v12l9-6z"/></svg></button>
+      </div>
+    </div>
+    <div class="score">
+      <div class="hours" aria-hidden="true"><span>21</span><span>22</span><span>23</span><span>00</span><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></div>
+      <div class="roll"><svg class="bars" aria-hidden="true" preserveAspectRatio="none"></svg><i class="head"></i><input type="range" min="0" max="138" step="0.25" value="0" aria-label="Wind the tape"></div>
+      <p class="legend"><span class="us">Dick and Jane</span><span class="them">the Petersons, one job behind</span></p>
+      <p class="plate"><b>TR-9 time lapse recorder</b> Scroll, or turn the wheel. Click a camera to enlarge it.</p>
+    </div>
+    <div class="jog" role="slider" tabindex="0" aria-label="Jog wheel" aria-valuemin="0" aria-valuemax="138" aria-valuenow="0" aria-valuetext="21:00"><svg viewBox="-160 -160 320 320" aria-hidden="true"><circle r="158" class="ring"/><g class="turn"><circle r="132" class="disc"/><g class="ticks"></g><circle cx="0" cy="-88" r="27" class="dimple"/></g><circle r="17" class="hub"/></svg></div>
+  </div>
+
+  <article class="log" aria-labelledby="title">
+    <div class="paper">
+      <header class="form">
+        <p class="firm">Perimeter Courtesy Services <span>Form 9</span></p>
+        <h1 id="title">Night Shift</h1>
+        <dl>
+          <div><dt>Regarding</dt><dd>Dick and Jane</dd></div>
+          <div><dt>Guard</dt><dd>Nights</dd></div>
+          <div><dt>Year</dt><dd>2000</dd></div>
+          <div><dt>Supervisor</dt><dd>(position eliminated)</dd></div>
+        </dl>
+        <p class="down"><span>The cameras are down. This is the log.</span><button type="button" class="wake">Switch them on anyway</button></p>
+        <p class="rule">One line per incident. Do not editorialize.</p>
+        <p class="cols" aria-hidden="true"><span>Time</span><span>Cam</span><span>Incident</span></p>
+      </header>
+      <div class="ruled">
+      <ol class="notes" aria-label="Key to cameras">
+        <li><b>1</b><p><strong>Elevator.</strong> In the Globodyne tower. The staff were never told there is a camera. I was never told to stop looking.</p></li>
+        <li><b>2</b><p><strong>Parking lot.</strong> Outside Globodyne. Nearly every car is the same car. People find theirs by pressing the key and listening.</p></li>
+        <li><b>3</b><p><strong>Stairs.</strong> Globodyne again, 49th floor. For emergencies and, lately, interviews.</p></li>
+        <li><b>4</b><p><strong>Store.</strong> Put up to watch the clerk. He is the only one here who has never taken anything.</p></li>
+        <li><b>5</b><p><strong>Yard.</strong> The Harpers&rsquo; front yard. The residents&rsquo; association pays for this camera. It is here to judge the lawn.</p></li>
+        <li><b>6</b><p><strong>Bank.</strong> Ameribanx, main floor. The ropes are only a suggestion. In all my years I have never seen anyone step over one.</p></li>
+        <li><b>7</b><p><strong>Head shop.</strong> Peace &amp; Quite. The owner did the lettering himself and will not hear a word about it.</p></li>
+        <li><b>8</b><p><strong>Coffee.</strong> Bean Counters. The card in the window says Now Hiring. Under it is the number of positions.</p></li>
+        <li><b>9</b><p><strong>7th green.</strong> And, past the fence, the cemetery. Same gardener. He says the second lot complain less.</p></li>
+      </ol>
+      <p class="empty" hidden>Nothing to report on this camera so far.</p>
+      <ol class="entries">
+        <li data-t="-9"><time>20:48</time><b class="cam"></b><p class="line">Signed on. My chair has gone back to the leasing company.</p><p class="more">I am sitting on the toner. There is a four-year supply, so it is a good height.</p></li>
+        <li data-t="-8"><time>20:55</time><b class="cam"></b><p class="line">Memo from head office: guards are to stop adding remarks. There is no longer a head office.</p></li>
+        <li data-t="1.4" data-cam="1" data-at="5.2"><time>21:05</time><b class="cam">1</b><p class="line">Dick Harper, new Vice President of Communications, going up to 51. Singing. He has the arms for it.</p><p class="more">Promoted today. His wife Jane has given up her job at the travel agency on the strength of it. He sang the whole way up. I know there is a camera in there. He does not, and I was not going to be the one to tell him.</p></li>
+        <li data-t="4.8" data-cam="5" data-at="9.5"><time>21:19</time><b class="cam">5</b><p class="line">Landscapers working late at the Harper house. They are not cutting the lawn. They are taking it.</p><p class="more">Repossessed. Jane Harper had to sign for it. She said she didn&rsquo;t know they could do that. The foreman said nobody does, ma&rsquo;am, and lent her his pen.</p></li>
+        <li data-t="8.8" data-cam="2" data-at="9.9"><time>21:35</time><b class="cam">2</b><p class="line">Our CEO has left by helicopter. He did not sign out.</p><p class="more">Jack McCallister, two suitcases. It has come out that he already sold 80 percent of his shares, which is the kind of thing you would mention to Security. Globodyne stock is at zero. The shredding has been left outside.</p></li>
+        <li data-t="12.6" data-cam="1" data-at="14"><time>21:50</time><b class="cam">1</b><p class="line">Mr. Harper, going down. One box, one plant. There is no more Globodyne to be Vice President of.</p><p class="more">They put him on live television to speak for the company. While he was speaking there stopped being one. Everybody&rsquo;s job, everybody&rsquo;s savings, everybody&rsquo;s pension. The plant is from Accounts.</p></li>
+        <li data-t="21.8" data-cam="1" data-at="22.6"><time>22:27</time><b class="cam">1</b><p class="line">Frank Bascombe is in the elevator with a bottle. He is not going to a floor.</p><p class="more">He was the CFO. He got ten million dollars to keep quiet. He told me so himself, through the speaker, twice.</p></li>
+        <li data-t="24.2" data-cam="5" data-at="24.9"><time>22:37</time><b class="cam">5</b><p class="line">Mr. Harper was asked to step off the last of his lawn. He did. They thanked him.</p><p class="more">He lifted one foot and then the other. Nobody raised his voice. I have seen worse manners at a christening.</p></li>
+        <li data-t="32.2" data-cam="5" data-at="32.6"><time>23:08</time><b class="cam">5</b><p class="line">Man washing in the neighbors&rsquo; sprinkler. Brought his own sponge. No action taken.</p><p class="more">The Harpers&rsquo; water is off. The sprinkler next door is on a timer. So, now, is Mr. Harper.</p></li>
+        <li data-t="37.6" data-cam="3" data-at="40.2"><time>23:30</time><b class="cam">3</b><p class="line">Two men racing up the stairs for one job. The interview is at nine. In the morning.</p><p class="more">Harper and an Oz Peterson. Same suit, same former employer. Peterson got ahead and is discouraging him with empty water-cooler bottles. The elevator works. Nobody asked.</p><em class="pen">neither of them got it</em></li>
+        <li data-t="44" data-cam="5" data-at="46.6"><time>23:56</time><b class="cam">5</b><p class="line">Blanca, who works for the Harpers, is leaving with their television and has given them a receipt.</p><p class="more">They pawn things to her now, a room at a time. Her prices are fair and her paperwork is better than ours. It is the soundest business in town.</p></li>
+        <li data-t="46.8" data-cam="4" data-at="47.6"><time>00:07</time><b class="cam">4</b><p class="line">Two <s>robbers</s> persons in ski masks at the convenience store. The gun is leaking.</p><p class="more">It is a squirt gun. I believe it is their son&rsquo;s. The clerk put his hands up, had a look, and put them down again.</p></li>
+        <li data-t="50" data-cam="4" data-at="50.8"><time>00:20</time><b class="cam">4</b><p class="line">Robbery on hold. The tall one is carrying an old lady&rsquo;s shopping to her car.</p><p class="more">He held the door. He waved her off. The gun has gone home with her, in with the eggs. The short one waited at the counter and paid for a slush. By my figures the store is 99 cents up on the robbery.</p><em class="pen">came back for his car keys</em></li>
+        <li data-t="61" data-cam="7" data-at="62.5"><time>01:04</time><b class="cam">7</b><p class="line">Same pair, better coats. He broke eleven glass pipes and caught the twelfth. The clerk clapped.</p><p class="more">They have voice scramblers now. The young man answered them politely, but he was talking to the ceiling. The twelfth one fell over by itself at 01:37.</p></li>
+        <li data-t="65.4" data-cam="4" data-at="66.2"><time>01:21</time><b class="cam">4</b><p class="line">A second couple is robbing the places the first couple has already robbed.</p><p class="more">It is the Petersons, in paper bags. The clerk showed them the empty till and pointed out, quite kindly, which way the others went.</p></li>
+        <li data-t="70" data-cam="8" data-at="70.6"><time>01:40</time><b class="cam">8</b><p class="line">Coffee shop. They waited their turn. Everyone put their hands up and kept their place in line.</p><p class="more">He did it in the robot voice and then he tipped. They went out by the door marked PUSH, after some time. In the end a customer did it for them, with his hands up.</p></li>
+        <li data-t="75" data-cam="2" data-at="76.2"><time>02:00</time><b class="cam">2</b><p class="line">Fourth identical sedan towed tonight. We all had the car. We all had the stock.</p><p class="more">Nineteen years of mine was in it. I only mention this because there is a box on the form marked Other.</p></li>
+        <li data-t="79" data-cam="9" data-at="79.3"><time>02:16</time><b class="cam">9</b><p class="line">Two persons are removing the seventh green in squares. I would have to put my shoes on.</p></li>
+        <li data-t="83" data-cam="9" data-at="83.4"><time>02:32</time><b class="cam">9</b><p class="line">He took one off a grave. Put it back. Said sorry, upwards.</p><p class="more">He was some time patting it down. I turned the monitor a little, to give him a minute.</p></li>
+        <li data-t="84.8" data-cam="8" data-at="85.6"><time>02:39</time><b class="cam">8</b><p class="line">Two people went past the window with some lawn. I did not see two people.</p></li>
+        <li data-t="91" data-cam="5" data-at="93.6"><time>03:04</time><b class="cam">5</b><p class="line">The Harpers have a lawn again. It is nine different greens.</p><p class="more">He has left a muddy hand on her blouse. She looked at it and left it there.</p><em class="pen">looks all right, actually</em></li>
+        <li data-t="94" data-cam="2" data-at="94.5"><time>03:16</time><b class="cam">2</b><p class="line">Very tall woman, black hair. Short man, fur vest, mustache. Cannot agree which car is theirs.</p><p class="more">It is the one that is not like the others. Owing to the lighting I was unable to recognize them as anybody.</p></li>
+        <li data-t="98.2" data-cam="1" data-at="98.9"><time>03:33</time><b class="cam">1</b><p class="line">They are in the elevator with Frank. Nobody is saying anything.</p><p class="more">Then Frank told them. Jack has $400 million and is moving it offshore this morning. One form, one bank. He told me as well, at half past ten. But I do not own a wig.</p></li>
+        <li data-t="103.6" data-cam="6" data-at="104.2"><time>03:54</time><b class="cam">6</b><p class="line">Two couples are robbing the bank at the same moment. Each is insisting the other go first.</p><p class="more">The police took the Petersons. The tall lady stood in line until it was over, and then held the door for the officers. The bank&rsquo;s own guard slept through it. He has a chair.</p></li>
+        <li data-t="113" data-cam="6" data-at="113.3"><time>04:32</time><b class="cam">6</b><p class="line">Mr. McCallister is back. One form, one signature. The lady at the next desk has lovely handwriting.</p><p class="more">Jane Harper studied calligraphy at college. That is not an offense. It is nice to see a degree used.</p></li>
+        <li data-t="118" data-cam="4" data-at="118.9"><time>04:52</time><b class="cam">4</b><p class="line">On the store television: Jack McCallister is giving $400 million to the Globodyne pension fund. He seems to be finding out as he reads.</p><p class="more">It is a page Mr. Harper handed him. It leaves him $2,238.04, which is more than I came in with.</p></li>
+        <li data-t="121" data-cam="0" data-at="126.2"><time>05:00</time><b class="cam">All</b><p class="line">All nine cameras are pointing the same way. I have not touched anything.</p><p class="more">One convertible. Two adults, a boy, a dog. I did not get the number.</p></li>
+      </ol>
+      </div>
+    </div>
+    <button type="button" class="open">Whole log</button>
+  </article>
+</div>
+</section>
+
+<section class="out" aria-labelledby="last">
+  <div class="top">
+    <p class="when"><time>05:14</time> Last entry</p>
+    <h2 id="last">Nothing to report.</h2>
+  </div>
+  <div class="words">
+    <p>My pension came back at 4:52. I rang the number twice and the recording said it twice. It is not a fortune. It is the amount I had stopped thinking about.</p>
+    <p>I regret that tonight&rsquo;s tape has been recorded over. It was the only copy. I pressed the wrong button, nine times.</p>
+    <p>There was a square of grass on the hood of my car. No note. I have put it down by the step and watered it in.</p>
+    <p class="pen">It has taken.</p>
+  </div>
+  <div class="card">
+    <p class="card-h"><b>Time card</b><span>No. 9</span></p>
+    <dl>
+      <div><dt>Name</dt><dd>Nights</dd></div>
+      <div><dt>In</dt><dd class="punch">20:48</dd></div>
+      <div><dt>Out</dt><dd class="punch out-t">05:14</dd></div>
+      <div><dt>Chair</dt><dd>returned</dd></div>
+      <div><dt>Tape</dt><dd>blank</dd></div>
+      <div><dt>Leaving to join</dt><dd>Enron. A man in a Bentley says the benefits are great.</dd></div>
+    </dl>
+    <button type="button" class="key again">Rewind</button>
+  </div>
+  <footer>
+    <p><cite>Fun with Dick and Jane</cite> (2005). Directed by Dean Parisot, with Jim Carrey as Dick Harper and T&eacute;a Leoni as Jane Harper. 91 minutes. A remake of the 1977 film.</p>
+    <p>Unofficial fan page. Not affiliated with or endorsed by the film&rsquo;s makers or rights holders.</p>
+    <p>The lawn, the squirt gun, the stairs, the wigs and the $2,238.04 are the film&rsquo;s. The guard, his cameras and doing it all in one night are ours. Departure Mono, Courier Prime, B612 and Waiting for the Sunrise are used under the SIL Open Font License; the town is drawn with three.js (MIT).</p>
+  </footer>
+</section>
+</main>
+<script defer src="night.js"></script>
+</body>
+</html>
