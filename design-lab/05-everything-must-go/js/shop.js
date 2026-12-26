@@ -41,7 +41,7 @@
     const g = document.createRange(); g.selectNodeContents($('.sentence')); at('.tag-sentence', g, (q, tw, th) => q.right + tw + 12 < w.right ? [q.right + 12, q.top + q.height / 2 - th * .5] : [q.right - tw, q.bottom + 7]);
   }
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(place); for (const f of ['Any', 'Copy', 'Gun']) document.fonts.load(`${f === 'Any' ? 900 : 400} 20px "Circular ${f} No E"`, 'Ee').catch(() => {}); }
-  place(); let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { place(); EMG.heap.resize(); fit(); }, 120); });
+  place(); let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { place(); EMG.heap.resize(floorY()); if (EMG.heap.live) slabs(true); fit(); }, 120); });
 
   /* ---- the till ---- */
   const say = $('.say');
@@ -141,7 +141,7 @@
 
   /* ---- somebody buys the grid ---- */
   const floorY = () => till.getBoundingClientRect().top;
-  function slabs() { for (const s of $$('.slab', sale)) { const r = s.getBoundingClientRect(); if (!inView(r) || r.top > floorY() - 40 || getComputedStyle(s).visibility === 'hidden') continue; const y = floorY() - r.top - Math.min(r.height * .36, innerHeight * .26), a = s.matches('.redslab') ? -7 : 5, x = s.matches('.redslab') ? -innerWidth * .05 : 0; s.style.transform = `translate(${x}px,${y}px) rotate(${a}deg)`; if (!calm()) s.animate([{ transform: 'none' }, { transform: 'translateY(6px) rotate(1.5deg)', offset: .16, easing: 'cubic-bezier(.5,0,.95,.55)' }, { transform: `translate(${x * .7}px,${y * 1.04}px) rotate(${a * 1.5}deg)`, offset: .62, easing: 'cubic-bezier(.1,.6,.4,1)' }, { transform: `translate(${x}px,${y * .95}px) rotate(${a * .8}deg)`, offset: .78, easing: 'cubic-bezier(.5,0,.9,.5)' }, { transform: s.style.transform }], { duration: 1350, delay: 880, fill: 'backwards' }); } }
+  function slabs(again) { for (const s of $$('.slab', sale)) { if (again) { s.getAnimations().forEach(a => a.cancel()); s.style.transform = ''; } const r = s.getBoundingClientRect(); if (!inView(r) || r.top > floorY() - 40 || getComputedStyle(s).visibility === 'hidden') continue; const y = floorY() - r.top - Math.min(r.height * .36, innerHeight * .26), a = s.matches('.redslab') ? -7 : 5, x = s.matches('.redslab') ? -innerWidth * .05 : 0; s.style.transform = `translate(${x}px,${y}px) rotate(${a}deg)`; if (!calm() && !again) s.animate([{ transform: 'none' }, { transform: 'translateY(6px) rotate(1.5deg)', offset: .16, easing: 'cubic-bezier(.5,0,.95,.55)' }, { transform: `translate(${x * .7}px,${y * 1.04}px) rotate(${a * 1.5}deg)`, offset: .62, easing: 'cubic-bezier(.1,.6,.4,1)' }, { transform: `translate(${x}px,${y * .95}px) rotate(${a * .8}deg)`, offset: .78, easing: 'cubic-bezier(.5,0,.9,.5)' }, { transform: s.style.transform }], { duration: 1350, delay: 880, fill: 'backwards' }); } }
   function fall() {
     if (calm()) { de.classList.add('s-grid'); EMG.heap.start({ root: sale, floorY: floorY(), still: true }); slabs(); return; }
     S.busy = true;

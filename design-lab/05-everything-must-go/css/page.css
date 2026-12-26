@@ -231,3 +231,4 @@ h2,h3,.mast{font-family:var(--any);font-weight:var(--wt-name);font-stretch:132%;
 
 /* a narrow desktop: the strapline makes room for the menu */
 @media (min-width:821px) and (max-width:1180px){.since{display:none}.menu{right:calc(7.6em + 8px)}.tag-menu{right:0}}
+@media (min-width:821px) and (max-width:1000px){.till .say{font-size:13px;font-stretch:104%}}
