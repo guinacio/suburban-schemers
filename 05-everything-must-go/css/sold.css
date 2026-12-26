@@ -1,0 +1,112 @@
+/* What the page looks like without the thing you bought.
+   One class per item on <html>, each independent of the others, so they can be sold in any order.
+   The text in the document is never edited: a sold letter is a blank glyph, a sold gap is negative word-spacing. */
+@property --red{syntax:"<color>";inherits:true;initial-value:#FF3F1F}
+
+/* motion for things that change in place */
+@media (prefers-reduced-motion:no-preference){
+  html{transition:--red .3s linear}
+  .num .g,.head .g,.story,h2,h3,.mast,.menu a,.act,.say,dd,.demo,.demo b{transition:font-weight .55s cubic-bezier(.6,0,.2,1),font-stretch .55s cubic-bezier(.6,0,.2,1),word-spacing .4s cubic-bezier(.3,1.5,.6,1)}
+  .head .g{transition-delay:calc(var(--i,0)*16ms)}
+  body,.txt p,.since{transition:word-spacing .4s cubic-bezier(.3,1.5,.6,1)}
+  .head .sp{transition:width .4s cubic-bezier(.3,1.5,.6,1)}
+  .sheet{transition:padding .5s cubic-bezier(.7,0,.2,1)}
+  .rule{transition:scale .45s cubic-bezier(.7,0,.3,1)}
+}
+
+/* the letter E */
+.s-e{--xe-any:"Circular Any No E",;--xe-copy:"Circular Copy No E",;--xe-gun:"Circular Gun No E",}
+/* red */
+.s-red{--red:var(--sheet);--keyline:var(--ink)}
+.s-red .till{--keyline:transparent}
+.s-red .tag.is-sold .verso svg,.s-red .tag.is-gone .verso svg{stroke:none}
+/* bold */
+.s-bold{--wt-num:100;--wd-num:82%;--wd-story:74%;--wt-name:200;--wt-strong:400;--wt-say:300;--halo:clamp(3px,.4vw,7px)}
+/* capitals */
+.s-caps body,.s-caps body *{text-transform:lowercase!important}
+/* the gaps between words */
+.s-space body{word-spacing:-.22em}
+.s-space :is(h2,h3,.mast,.menu,.act,.mark b){word-spacing:-.365em}
+.s-space .story{word-spacing:-.155em}
+.s-space .say{word-spacing:-.32em}
+.s-space .tag{word-spacing:-.19em}
+.s-space .head .sp{width:0}
+.s-space .shout,.s-space .planhead{word-spacing:-.1em}
+.s-space.s-bold .shout{word-spacing:-.04em}
+.s-space .d-space{gap:0}
+/* the cents */
+.s-cents .ct,.s-cents .d-cents{display:none!important}
+/* the pictures: silhouettes and captions stay */
+.s-pics .pic img,.s-pics .shelf img{visibility:hidden}
+.s-pics .pic .ghost{opacity:1}
+.s-pics .pic figcaption{visibility:visible}
+.s-pics .arrow{fill:none;stroke:var(--ink);stroke-width:2.5px;stroke-dasharray:4 2.6}
+.s-pics .arrow path{vector-effect:non-scaling-stroke}
+.s-pics .it-wig .ghost{stroke:var(--sheet)}
+.s-pics .it-wig figcaption,.s-pics .pic-car figcaption{color:var(--ink);background:var(--sheet);padding:.3em .6em}
+/* the menu, the headline, the footer, the semicolon, the sentence */
+.s-menu .menu{visibility:hidden}
+.s-head .head{visibility:hidden}
+.s-head .instead{visibility:visible}
+.s-footer .foot .sellable{visibility:hidden}
+.s-footer .foot>.rule{visibility:hidden}
+.s-semi .semi-mark{visibility:hidden}
+.s-sentence .story .sentence{visibility:hidden}
+/* the background */
+.s-paper .paper{visibility:hidden}
+/* the right margin */
+.s-margin{--mr:0vw}
+/* the ruled lines */
+.s-rules .rule{scale:0 1}
+.s-rules .rule.down,.s-rules .rule.side{scale:1 0}
+/* the noise */
+.s-noise .d-noise{opacity:0}
+/* the focus ring: a display model stays on display, so there is still one */
+.s-focus :focus-visible{outline-style:dashed;outline-width:4px;outline-offset:5px}
+.s-focus .d-focus b{outline-style:dashed;outline-width:2px}
+/* the cursor */
+.s-cursor.has-pen,.s-cursor.has-pen *{cursor:none!important}
+/* household goods: the thing and its price go, the outline and the caption stay */
+.s-tv .pic-tv img,.s-car .pic-car img,.s-espresso .pic-espresso img,.s-wig .pic-wig img,.s-collar .pic-collar img{visibility:hidden}
+.s-tv .pic-tv .ghost,.s-car .pic-car .ghost,.s-espresso .pic-espresso .ghost,.s-wig .pic-wig .ghost,.s-collar .pic-collar .ghost{opacity:1}
+.s-tv .pic-tv figcaption,.s-car .pic-car figcaption,.s-espresso .pic-espresso figcaption,.s-wig .pic-wig figcaption,.s-collar .pic-collar figcaption{visibility:visible}
+.s-car .pic-car figcaption,.s-wig .pic-wig figcaption{color:var(--ink);background:var(--sheet);padding:.3em .6em}
+.s-wig .pic-wig .ghost{stroke:var(--sheet)}
+.s-tv .n-tv,.s-car .n-car,.s-espresso .n-espresso,.s-collar .n-collar,.s-wig .n-wig,.s-grid .n-grid{visibility:hidden}
+.s-tv .t-tv,.s-car .t-car,.s-espresso .t-espresso,.s-collar .t-collar,.s-cursor .t-cursor,.s-grid .t-grid,.s-caps .d-caps,.s-focus .fx-focus .txt,.s-noise .fx-noise .txt,.s-rules .fx-rules .txt,.s-paper .fx-paper .txt,.s-cents .fx-cents .txt,.s-space .fx-space .txt,.s-caps .fx-caps .txt{opacity:.0;visibility:hidden}
+.s-cursor .arrow{visibility:hidden}
+.s-paper .d-paper{background:none}.s-paper .d-paper::before,.s-paper .d-paper::after{display:none}
+.s-wig .t-wig{visibility:hidden}
+/* the grid */
+.s-grid .gridslab{visibility:hidden}
+
+/* ---------- heap ---------- */
+.is-heap,.is-heap body{overflow:hidden;overflow-anchor:none}
+.is-heap .rule{opacity:0}
+.is-heap .body{will-change:transform;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.is-heap .body.held{cursor:grabbing}
+.is-heap .txt.body,.is-heap .since.body{position:relative}
+.is-heap .it .txt.body{position:absolute}
+.is-heap .t-wig,.is-heap .t-grid{color:var(--ink)}
+.is-heap .slab{will-change:transform}
+.is-heap .tag:focus-visible,.is-heap .tag.held{z-index:50}
+.is-heap .pic,.is-heap .g{z-index:auto}
+.coming-back .body{transition:transform .7s cubic-bezier(.3,0,.1,1) calc(var(--i,0)*9ms)}
+
+/* ---------- the counter pen ---------- */
+.pen{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80;overflow:visible}
+
+/* ---------- pieces that are on their way out ---------- */
+/* the red printing plate: it multiplies, as ink does */
+.plate{position:fixed;inset:0;z-index:57;pointer-events:none;mix-blend-mode:multiply}
+.fx>*{position:absolute;margin:0;transform-origin:50% 50%;white-space:pre;visibility:visible!important}
+
+/* ---------- Blanca’s receipt ---------- */
+.slip{position:fixed;right:clamp(10px,8vw,150px);bottom:var(--till);width:252px;z-index:55;background:#fff;color:#0B0C0D;padding:26px 18px 18px;font-family:"Circular Gun",Arial,sans-serif;font-size:16px;line-height:1.45;white-space:pre-line;word-spacing:0;
+  clip-path:polygon(0 8px,3% 0,6% 8px,9% 0,12% 8px,15% 0,18% 8px,21% 0,24% 8px,27% 0,30% 8px,33% 0,36% 8px,39% 0,42% 8px,45% 0,48% 8px,51% 0,54% 8px,57% 0,60% 8px,63% 0,66% 8px,69% 0,72% 8px,75% 0,78% 8px,81% 0,84% 8px,87% 0,90% 8px,93% 0,96% 8px,100% 0,100% 100%,0 100%)}
+.slip::before{content:"";position:absolute;inset:0;border:2px solid #0B0C0D;border-width:0 2px;pointer-events:none}
+.slip b{font-weight:400;font-size:1.5em;line-height:1.1;display:block;margin:.35em 0 .5em}
+.slip .row{display:flex;justify-content:space-between}
+.slip-x{display:block;margin-top:12px;min-height:44px;width:100%;border:2px solid #0B0C0D;font-size:15px;text-transform:uppercase}
+.s-caps .slip,.s-caps .slip *{text-transform:none!important}
+.s-caps .slip.hers,.s-caps .slip.hers *{text-transform:uppercase!important}

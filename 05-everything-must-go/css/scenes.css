@@ -1,0 +1,159 @@
+/* The two rooms behind the sale: planning, and the receipt. Same sheet, same faces, fewer goods.
+   --u is one hundredth of the width, or less when the window is short, so each room fits the screen. */
+#plan,#end{--u:min(1cqw,(100vh - var(--till))/61.6)}
+.shout,.planhead,.mark b,.steps .n,.took .num{font-family:var(--any);font-weight:var(--wt-num);font-stretch:var(--wd-num);letter-spacing:0;font-kerning:normal}
+.act.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.till .act.quiet{box-shadow:none}
+.act:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+[tabindex="-1"]:focus-visible{outline:0;box-shadow:none}
+.lone{padding:1.6cqw 0;font-size:12.5px;line-height:1.35}
+
+/* ---------- what do you have left ---------- */
+.pick{display:grid;grid-template-columns:40cqw 1fr;column-gap:4.4cqw;min-height:calc(100vh - var(--till) - 52px);padding-top:2.2cqw}
+.pick[hidden],.sheet2[hidden]{display:none}
+.shout{font-size:calc(var(--u)*12.6);line-height:.86;max-width:3.2em;text-wrap:balance}
+.shout.small{max-width:none}
+.lead{font-family:var(--any);font-weight:var(--wt-name);font-stretch:118%;font-size:clamp(15px,1.3cqw,25px);line-height:1.24;margin:calc(var(--u)*1.9) 0 calc(var(--u)*1.4);max-width:27em}
+.stock{display:flex;flex-wrap:wrap;gap:7px 7px}
+.chip{display:block;font-family:var(--gun);font-size:clamp(15px,1.16cqw,21px);line-height:20px;padding:12px .72em;min-height:44px;text-transform:var(--up);box-shadow:inset 0 0 0 2px var(--ink);transition:rotate .12s,scale .12s}
+.chip[aria-pressed=true]{background:var(--red);box-shadow:none;rotate:-2.4deg;scale:1.05}
+.stock li:nth-child(even) .chip[aria-pressed=true]{rotate:2deg}
+button.chip:hover{background:var(--ink);color:var(--sheet)}
+button.chip[aria-pressed=true]:hover{background:var(--red);color:var(--ink)}
+.chip.gun{background:var(--ink);color:var(--sheet);box-shadow:none}
+.other{display:flex;align-items:flex-end;gap:14px;margin-top:1.5cqw;font-size:clamp(13px,1.02cqw,19px)}
+.other label{padding-bottom:9px;flex:none}
+.other input{flex:1;min-width:0;height:46px;border-bottom:var(--line) solid var(--ink);font:400 clamp(17px,1.5cqw,26px)/1 var(--gun);text-transform:var(--up);padding:8px 2px 0}
+.other input::placeholder{color:var(--ink);opacity:.62}
+.other input:focus-visible{outline-offset:1px}
+.marks{margin-top:calc(var(--u)*2.4)}
+.marks li{position:relative}
+.mark{width:100%;height:calc(var(--u)*8.72);display:grid;grid-template-columns:minmax(0,1fr) 13.4cqw;gap:1.4cqw;align-items:center;text-align:left;padding:0 1cqw 0 0}
+.mark b{font-size:calc(var(--u)*6.9);line-height:1;white-space:nowrap;transform:translateY(.09em);transition:font-stretch .22s cubic-bezier(.2,.8,.2,1),font-weight .55s,translate .22s cubic-bezier(.2,.8,.2,1)}
+.mark span{font-size:clamp(13px,1.02cqw,19px);line-height:1.3}
+.marks li:last-child .mark{background:var(--red);margin-left:-1.2cqw;width:calc(100% + 1.2cqw);padding-left:1.2cqw;box-shadow:inset 0 0 0 2px var(--keyline)}
+@media (hover:hover){.marks li .mark:hover{background:var(--ink);color:var(--sheet)}.mark:hover b{translate:1.1cqw 0}}
+.marks li .mark:active{background:var(--ink);color:var(--sheet)}
+
+/* ---------- the plan ---------- */
+.sheet2{display:grid;grid-template-columns:repeat(4,1fr);column-gap:2.2cqw;min-height:calc(100vh - var(--till) - 52px);align-content:start;padding-top:1.9cqw}
+.planhead{grid-column:1/-1;font-size:calc(var(--u)*17);line-height:normal;white-space:nowrap;text-transform:var(--up);margin-bottom:calc(var(--u)*1.9)}
+.planhead .fitline{display:block;width:max-content}
+.wire .fitline{display:flex}
+.steps,.side{display:contents;list-style:none}
+.steps li,.cell,.go{border-top:var(--line) solid var(--ink);padding:1.1cqw 0 1.2cqw;position:relative}
+.steps li{min-height:calc(var(--u)*14.7)}
+.steps .n{display:block;font-size:calc(var(--u)*9);line-height:normal;margin-bottom:1.1cqw;width:max-content}
+.steps p,.cell p,.cell li{font-size:clamp(14.5px,1.26cqw,23px);line-height:1.34;max-width:31em}
+.cell h3{font-size:clamp(15px,1.3cqw,25px);margin-bottom:.55em}
+.wrongslab{grid-column:4;grid-row:3;background:var(--red);box-shadow:inset 0 0 0 2px var(--keyline);margin:0 -4.6vw 0 -1.1cqw}
+.wrong{grid-column:4;grid-row:3;border-color:transparent}
+.wrong h3{font-weight:var(--wt-num);font-stretch:var(--wd-num);font-size:calc(var(--u)*4.7);line-height:.9;margin:.1cqw 0 1.3cqw;letter-spacing:0}
+.kit{grid-column:1/3;grid-row:4}
+.kit ul{columns:2;column-gap:2.2cqw}
+.kit li{break-inside:avoid;padding-bottom:.42em}
+.dis{grid-column:3;grid-row:4}
+.go{grid-column:4;grid-row:4;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.go .act{flex:1 1 0;padding:0 .7em;font-stretch:112%;white-space:nowrap;font-size:clamp(14px,1.1cqw,20px)}
+.go .act.big{flex:1 0 100%;font-size:clamp(20px,2cqw,36px);font-stretch:118%;letter-spacing:-.01em;min-height:4.8cqw}
+[data-do][hidden],.took[hidden]{display:none}
+.took{order:-1;flex:1 0 100%;display:flex;align-items:flex-end;gap:1cqw}
+.took .num{position:static;font-size:7.2cqw;line-height:normal}
+.took .tooktext{font-size:clamp(13px,1.02cqw,19px);line-height:1.3}
+
+/* ---------- nothing goes ---------- */
+.wire{position:fixed;inset:0 0 var(--till);background:var(--ink);color:var(--sheet);z-index:59;overflow:hidden}
+.wire[hidden]{display:none}
+.n-wire{left:-1vw;top:50%;transform:translateY(-50%)}
+.n-wire .fitline{padding:.3em 0}
+.last{display:grid;grid-template-columns:calc(var(--u)*61.5) minmax(0,34cqw);justify-content:space-between;align-items:start}
+.stays{position:sticky;top:0;padding:2.4cqw 0 2cqw}
+.head2{display:block}
+.head2 .line{display:flex;font-family:var(--any);font-weight:var(--wt-num);font-stretch:var(--wd-num);line-height:normal;white-space:nowrap;text-transform:var(--up);width:max-content;font-kerning:none;font-size:calc(var(--u)*16)}
+.head2 .line+.line{margin-top:calc(var(--u)*1.3);font-size:calc(var(--u)*31);color:var(--red)}
+.head2 .g{display:inline-block}
+.shelf{display:flex;align-items:flex-end;margin:calc(var(--u)*-5.2) 0 0 calc(var(--u)*-1.4);position:relative}
+.shelf figure{flex:none}
+.shelf img{width:100%;height:auto}
+.b-tv{width:calc(var(--u)*14.4)}.b-car{width:calc(var(--u)*28);margin-left:calc(var(--u)*-2.4)}.b-lawn{width:calc(var(--u)*11.4);margin-left:calc(var(--u)*-1.6)}.b-wig{width:calc(var(--u)*8.4);margin-left:calc(var(--u)*-.4)}.b-gun{width:calc(var(--u)*8.6);margin-left:calc(var(--u)*-2.6)}
+.shelf .away{visibility:hidden}
+.tale{font-family:var(--any);font-weight:var(--wt-name);font-stretch:112%;font-size:clamp(15px,1.36cqw,26px);line-height:1.28;margin-top:1.8cqw;max-width:41em}
+.tale2{font-size:clamp(13.5px,1.02cqw,19px);line-height:1.38;margin-top:.7em}
+.receipt{padding-bottom:4.5cqw}
+.paperstrip{background:#fff;color:#0B0C0D;border:solid #0B0C0D;border-width:0 2px;padding:3cqw 2cqw 3.4cqw;font-family:var(--gun);font-size:clamp(14.5px,1.12cqw,20px);line-height:1.42;text-transform:var(--up);position:relative;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/18px 9px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/18px 9px repeat-x}
+.rh{font-size:2.5em;line-height:1}
+.rs{margin:.7em 0 1.5em}
+.lines li,.totals div{display:flex;justify-content:space-between;gap:1em}
+.lines li.hers span:first-child::after{content:" B."}
+.lines span:last-child,.totals dd{white-space:nowrap}
+.totals{border-top:2px dashed #0B0C0D;margin-top:1em;padding-top:1em}
+.totals div:last-child{margin-top:.2em}
+.ps{margin:1.3em 0}
+.bars{height:52px;background:repeating-linear-gradient(90deg,#0B0C0D 0 3px,#0000 0 5px,#0B0C0D 0 6px,#0000 0 10px,#0B0C0D 0 14px,#0000 0 16px,#0B0C0D 0 18px,#0000 0 23px,#0B0C0D 0 24px,#0000 0 27px)}
+.colo{font-family:var(--copy);text-transform:none;font-size:12.5px;line-height:1.42;margin-top:1.4em}
+.colo p+p{margin-top:.6em}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.6em}
+.acts .act{flex:1 1 auto;color:#fff;background:#0B0C0D;font-size:14.5px;font-stretch:112%;text-transform:none}
+.acts .act.quiet{color:#0B0C0D;background:none}
+/* what is known only at the end stays off the slip until the end */
+.receipt:not(.done) :is(.totals,.ps,.bars,.acts){display:none}
+
+@media (max-width:820px){
+  .pick{display:block;min-height:0;padding-top:5cqw}
+  .shout{font-size:32cqw;line-height:.82}
+  .shout.small{font-size:26cqw;margin-top:14cqw}
+  .lead{font-size:max(15px,4.3cqw);margin:6cqw 0 5cqw}
+  .chip{font-size:max(15px,4cqw)}
+  .other{display:block;margin-top:7cqw;font-size:max(14px,3.9cqw)}
+  .other input{width:100%;font-size:max(17px,5cqw)}
+  .marks{margin-top:5cqw}
+  .mark{height:auto;display:block;padding:4.4cqw 0 4cqw}
+  .mark b{display:block;font-size:16.4cqw;line-height:.86;transform:none}
+  .mark span{display:block;font-size:max(13.5px,3.7cqw);margin-top:2.6cqw}
+  .marks li:last-child .mark{margin-left:-3vw;width:calc(100% + 3vw + 5.6vw);padding:4.4cqw 5.6vw 5cqw 3vw}
+  .lone{padding:7cqw 0;font-size:12.5px}
+  .sheet2{display:block;padding-top:5cqw}
+  .planhead{font-size:37cqw;margin-bottom:5cqw}
+  .steps li{min-height:0;display:grid;grid-template-columns:21cqw 1fr;padding:3.4cqw 0 4.6cqw;align-items:start}
+  .steps .n{font-size:25cqw;margin:0}
+  .steps p,.cell p,.cell li{font-size:max(15px,4.1cqw)}
+  .steps p{padding-top:.1em}
+  .cell{padding:4cqw 0 6cqw}
+  .cell h3{font-size:max(17px,4.8cqw)}
+  .kit ul{columns:1}
+  .side{display:grid}
+  .wrongslab{grid-column:1;grid-row:1;margin:0 -5.7vw 0 -3vw}
+  .wrong{grid-column:1;grid-row:1;padding-bottom:7cqw}
+  .wrong h3{font-size:15cqw;margin-bottom:3cqw}
+  .kit,.dis{grid-column:1;grid-row:auto}
+  .go{padding:4cqw 0 0}
+  .go .act{font-size:15px}
+  .go .act.big{font-size:24px;min-height:62px}
+  .took .num{font-size:23cqw}
+  .took{gap:4cqw}
+  .took .tooktext{font-size:max(14px,3.9cqw)}
+  .last{display:block}
+  .stays{position:static;padding:5cqw 0 9cqw}
+  .head2 .line{font-size:25cqw}
+  .head2 .line+.line{font-size:50cqw;margin-top:2.2cqw}
+  .shelf{margin:-8cqw 0 0 -3cqw}
+  .b-tv{width:24cqw}.b-car{width:45cqw;margin-left:-5cqw}.b-lawn{width:19cqw;margin-left:-3cqw}.b-wig{width:14cqw}.b-gun{width:14cqw;margin-left:-4cqw}
+  .tale{font-size:max(16px,4.6cqw);margin-top:5cqw}
+  .tale2{font-size:max(14px,3.9cqw)}
+  .paperstrip{font-size:max(15px,4cqw);padding:9cqw 5cqw 11cqw}
+  .receipt{padding-bottom:9cqw}
+}
+
+/* sold, back here */
+.s-rules :is(.steps li,.cell,.go,.other input){border-color:transparent}
+.s-red .chip[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+/* without the grid, everybody hangs their own */
+.s-grid .steps li:nth-child(3n+1){rotate:-1.3deg;translate:.3cqw .5cqw}
+.s-grid .steps li:nth-child(3n+2){rotate:1.1deg;translate:-.2cqw -.3cqw}
+.s-grid .steps li:nth-child(4n+3){rotate:-.7deg;translate:-.4cqw .8cqw}
+.s-grid :is(.wrongslab,.wrong){rotate:1.6deg}
+.s-grid :is(.dis,.marks li:nth-child(even)){rotate:-.8deg}
+.s-grid :is(.kit,.marks li:nth-child(odd)){rotate:.6deg}
+.s-red .head2 .line+.line{color:var(--ink)}
+.s-caps .planhead .fitline{padding-top:.09em}
