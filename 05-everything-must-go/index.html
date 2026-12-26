@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="css/wide.css">
 <link rel="stylesheet" href="css/scenes.css">
 <link rel="stylesheet" href="css/sold.css">
+<script defer src="../shared/score.js"></script>
+<script defer src="../shared/sound.js" data-cue="sale"></script>
 <script defer src="js/items.js"></script>
 <script defer src="js/noise.js"></script>
 <script defer src="js/heap.js"></script>
@@ -237,6 +239,7 @@
     <div class="s-owed"><dt>Still owed<span class="long"> on the house</span></dt><dd data-money="short">11,400.00</dd></div>
     <div class="s-till"><dt>In the till</dt><dd data-money="till">0.00</dd></div>
     <div class="s-days"><dt>Days <span class="long">to eviction</span><span class="short">left</span></dt><dd data-days>9</dd></div>
+    <div class="s-sound" data-sound-slot hidden><dt>Sound</dt><dd><button type="button" data-sound="all" aria-pressed="false" aria-label="Sound"><span data-sound-word>off</span></button></dd></div>
   </dl>
   <button class="act quiet" type="button" data-returns>Returns</button>
   <button class="act" type="button" data-enough>That will do</button>

@@ -20,6 +20,8 @@
   } catch (e) {}
 })(document.documentElement);
 </script>
+<script defer src="../shared/score.js"></script>
+<script defer src="../shared/sound.js" data-cue="security"></script>
 </head>
 <body>
 <main>
@@ -44,6 +46,7 @@
   <div class="deck">
     <div class="counter">
       <p class="lamp"><i></i><span>Tape</span></p>
+      <button type="button" class="deck-sound" data-sound="all" aria-pressed="false" hidden><i></i><span>Sound <span data-sound-word>off</span></span></button>
       <p class="clock" role="timer" aria-label="Time on the tape">21:00</p>
       <div class="keys">
         <button type="button" class="key prev" aria-label="Previous incident"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5h2v12H5zM17 5v12l-9-6z"/></svg></button>
@@ -71,7 +74,7 @@
           <div><dt>Year</dt><dd>2000</dd></div>
           <div><dt>Supervisor</dt><dd>(position eliminated)</dd></div>
         </dl>
-        <p class="down"><span>The cameras are down. This is the log.</span><button type="button" class="wake">Switch them on anyway</button></p>
+        <p class="down"><span>The cameras are down. This is the log.</span><button type="button" class="wake">Switch them on anyway</button> <button type="button" class="log-sound" data-sound="all" aria-pressed="false" hidden>Sound <span data-sound-word>off</span></button></p>
         <p class="rule">One line per incident. Do not editorialize.</p>
         <p class="cols" aria-hidden="true"><span>Time</span><span>Cam</span><span>Incident</span></p>
       </header>

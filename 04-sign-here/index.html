@@ -9,6 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e3e4ee'/%3E%3Cpath d='M7 9l12 14M19 9L7 23' stroke='%232e1a5e' stroke-width='3'/%3E%3Cpath d='M22 23h8' stroke='%232e1a5e' stroke-width='2' stroke-dasharray='1.6 1.6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/form.css">
 <script>document.documentElement.className = 'js';</script>
+<script defer src="../shared/score.js"></script>
+<script defer src="../shared/sound.js" data-cue="bank"></script>
 <script defer src="js/glyphs.js"></script>
 <script defer src="js/engine.js"></script>
 <script defer src="js/guilloche.js"></script>
@@ -31,6 +33,7 @@
       <h1 class="sr">Form 51. First National Bank of Elsewhere. Application for transfer of $400,000,000.</h1>
       <p class="f f-serial" aria-label="Serial number 400 0022 3804"><span>No</span> 400 0022 3804</p>
       <p class="f f-form">Form 51 <span>Application for transfer of funds</span></p>
+      <p class="f f-sound" data-sound-slot hidden><span>Sound</span> <button type="button" data-sound="music" aria-pressed="false"><i></i>Music</button> <button type="button" data-sound="effects" aria-pressed="false"><i></i>Effects</button></p>
       <p class="f f-by">Presented by Dick and Jane Harper.</p>
       <p class="f f-comma">At this comma most people would have stopped.</p>
       <p class="f f-zeros">Eight zeros. They have been counted twice. Not by the auditors.</p>
@@ -110,8 +113,8 @@ in one payment, to one person.</span></p>
 <section class="sec" id="s4" aria-labelledby="h4">
   <header class="bar"><p>Section 4</p><h2 id="h4">Persons presenting this form</h2><p class="hint">Both of you. Speak one at a time.</p></header>
   <div class="grid g4">
-    <figure class="fld photo pd"><p class="q"><b>4a</b> Photograph, as he usually appears at work</p><div class="cut" data-cut="wig" role="img" aria-label="Engraving: a very long, very straight black wig with nobody in it."></div></figure>
-    <figure class="fld photo pj"><p class="q"><b>4a</b> Photograph, as she usually appears at work</p><div class="cut" data-cut="tache" role="img" aria-label="Engraving: a large drooping moustache with nobody behind it."></div></figure>
+    <figure class="fld photo pd"><p class="q"><b>4a</b> Photograph, as he usually appears at work</p><div class="cut portrait-engraving"><img src="img/dick-dealership.webp" width="800" height="800" alt="Jim Carrey as Dick Harper in the car-dealership scene: Cher wig, sequined costume and expressive sideways look."></div></figure>
+    <figure class="fld photo pj"><p class="q"><b>4a</b> Photograph, as she usually appears at work</p><div class="cut portrait-engraving"><img src="img/jane-dealership.webp" width="800" height="800" alt="Tea Leoni as Jane Harper in the car-dealership scene: Sonny Bono wig, round sunglasses, drooping moustache and wide-collared shirt."></div></figure>
     <div class="fld who d"><p class="q"><b>4b</b> Name</p><p class="a xl">Harper, Dick</p></div>
     <div class="fld who j"><p class="q"><b>4b</b> Name</p><p class="a xl">Harper, Jane</p></div>
     <div class="fld d"><p class="q"><b>4c</b> Last proper position</p><p class="a">Vice President of Communications, Globodyne, 51st floor</p></div>
@@ -250,6 +253,7 @@ in one payment, to one person.</span></p>
     <p class="nudge" id="nudge">Sign his name on the line.</p>
     <div class="slip" id="slip"><p class="q">Clerk’s remarks</p><p class="pen remark" id="remark"></p></div>
     <div class="tools" id="tools">
+      <button type="button" class="tools-sound" data-sound="all" aria-pressed="false" hidden>Sound <span data-sound-word>off</span></button>
       <button type="button" id="bopen">Open the pad</button>
       <button type="button" id="bjane">Let Jane sign</button>
       <button type="button" id="bclear" disabled>Clear and try again</button>
@@ -257,6 +261,7 @@ in one payment, to one person.</span></p>
       <button type="button" id="bleave">Leave the pad</button>
     </div>
     <div class="tools done" id="done" hidden>
+      <button type="button" class="tools-sound" data-sound="all" aria-pressed="false" hidden>Sound <span data-sound-word>off</span></button>
       <button type="button" id="bprint">Print the certificate</button>
       <button type="button" id="bagain">Sign another</button>
     </div>

@@ -12,6 +12,8 @@
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'live';
 </script>
 <link rel="stylesheet" href="style.css">
+<script defer src="../shared/score.js"></script>
+<script defer src="../shared/sound.js" data-cue="broadcast"></script>
 <script defer src="press.js"></script>
 <script defer src="roller.js"></script>
 <script defer src="show.js"></script>
@@ -28,6 +30,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
   <i class="mark l" aria-hidden="true"></i><i class="mark r" aria-hidden="true"></i>
   <p class="quote" aria-hidden="true">Globodyne</p>
   <button class="hold" type="button" aria-pressed="false">[ <span>Hold</span> ]</button>
+<button class="cue-sound" type="button" data-sound="all" aria-pressed="false" hidden>[ Sound <span data-sound-word>off</span> ]</button>
 </div>
 
 <main>
@@ -35,7 +38,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
 <header class="slate">
   <p>Live in Five</p>
   <p>Globodyne, morning segment. As broadcast, with Legal’s changes.</p>
-  <p>Fun with Dick and Jane, 2005. Unofficial.</p>
+  <p>Fun with Dick and Jane, 2005. Unofficial. <button class="slate-sound" type="button" data-sound="all" aria-pressed="false" hidden>[ Sound <span data-sound-word>off</span> ]</button></p>
 </header>
 
 <!-- ACT ONE: the roll -->

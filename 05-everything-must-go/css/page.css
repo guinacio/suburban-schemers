@@ -232,3 +232,15 @@ h2,h3,.mast{font-family:var(--any);font-weight:var(--wt-name);font-stretch:132%;
 /* a narrow desktop: the strapline makes room for the menu */
 @media (min-width:821px) and (max-width:1180px){.since{display:none}.menu{right:calc(7.6em + 8px)}.tag-menu{right:0}}
 @media (min-width:821px) and (max-width:1000px){.till .say{font-size:13px;font-stretch:104%}}
+
+/* The till reads out one more figure: sound, off or on. */
+.sums .s-sound[hidden]{display:none}
+.sums .s-sound button{position:relative;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em;min-width:1.4em;text-align:left;cursor:pointer}
+.sums .s-sound button::after{content:"";position:absolute;inset:-18px -8px -4px}
+@media (min-width:821px) and (max-width:1180px){.sums{gap:16px;margin-right:0}.sums .s-sound dd{font-size:18px}}
+@media (max-width:820px){
+  .sums .s-sound{position:absolute;right:var(--ml);top:13px;text-align:right}
+  .sums .s-sound dt{font-size:11px}.sums .s-sound dd{font-size:18px;margin-top:1px;justify-content:flex-end}
+  .sums .s-sound button::after{inset:-22px -8px -6px}
+  .till:has(.s-sound:not([hidden])) .say{padding-right:40px}
+}

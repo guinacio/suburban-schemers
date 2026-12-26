@@ -182,3 +182,14 @@ html:not(.live) .line, .solo-log .line, .log.sheet .line { font-weight: 700; }
 cite { font-style: normal; font-weight: 700; }
 @media (max-width: 900px) { .out { grid-template-columns: minmax(0, 1fr); } .card { max-width: 420px; } .top h2 { font-size: 20.5vw; white-space: normal; } .out footer { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .play { display: none; } .join .mon .tag { transition: none; } }
+
+/* The sound switch: a second lamp on the tape deck's counter. */
+.counter{position:relative}
+.deck-sound{position:absolute;right:14px;top:11px;display:flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--ink);font:700 12px/16px var(--plate);cursor:pointer}
+.deck-sound i{width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink)}
+.deck-sound[aria-pressed=true] i{background:#d8251c;box-shadow:none}
+.deck-sound::after{content:"";position:absolute;inset:-9px -10px}
+.deck-sound[hidden],.log-sound[hidden]{display:none}
+.log-sound{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.live .log-sound{display:none}
+@media (max-width:600px){.deck-sound{left:186px;right:auto;top:25px;z-index:2;width:34px;flex-direction:column;gap:3px;font-size:11px;line-height:12px;text-align:center}}

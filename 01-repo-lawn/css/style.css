@@ -271,3 +271,9 @@ html:not(.js) .stage>*,html:not(.js) .stage>*>*{position:relative;inset:auto;cli
   .zero{left:52vw;top:67%;width:42vw;height:27%}
   .stones li{font-size:2.8vw}
 }
+
+/* The sound switch: ticked onto the landscapers' notice, and listed on the seed packet. */
+.notice .notice-sound{position:absolute;top:13px;right:13px;z-index:1;padding:0;border:0;background:none;color:inherit;font:700 12px/17px var(--sign);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.notice-sound::after,.packet-sound::after{content:"";position:absolute;inset:-9px -7px}
+.packet-sound{position:relative;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.notice-sound[hidden],[data-sound-slot][hidden]{display:none!important}

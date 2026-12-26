@@ -377,3 +377,21 @@ table{border-collapse:collapse;width:100%}
   #printplate{display:block;position:absolute;left:0;top:0;width:100%;height:100%}
   .f-paid{mix-blend-mode:normal}
 }
+
+/* Two engraved portraits, printed into the security paper. */
+.photo .portrait-engraving{display:flex;justify-content:center;align-items:center;overflow:hidden;mix-blend-mode:multiply}
+.photo .portrait-engraving img{display:block;max-width:100%;width:auto;height:100%;object-fit:contain;mix-blend-mode:multiply}
+
+/* Sound, asked for the way the form asks for everything else: two boxes to tick. */
+.f-sound{left:482px;top:438px;display:flex;align-items:center;gap:1.6em;font:600 7.2px/1 Zalando,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.f-sound[hidden],.second .f-sound{display:none}
+.tools .tools-sound{margin-right:auto;border-left:0}
+.tools .tools-sound[hidden]{display:none}
+.done .tools-sound{margin-right:0}
+.f-sound button{position:relative;display:flex;align-items:center;gap:.6em;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.f-sound button::after{content:"";position:absolute;inset:-8px -5px}
+.f-sound i{width:1.5em;height:1.5em;border:1px solid var(--ink)}
+.f-sound [aria-pressed=true] i{background:linear-gradient(45deg,transparent 44%,var(--ink) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--ink) 44% 56%,transparent 56%)}
+.port .f-sound{left:105px;top:1107px;font-size:12.5px;letter-spacing:.03em}
+.port .f-sound i{border-width:1.5px}
+@media print{.f-sound{display:none!important}}

@@ -9,6 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232a1b12' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2386a832' d='M3 3h12v12H3z'/%3E%3Cpath fill='%231f6426' d='M17 3h12v12H17z'/%3E%3Cpath fill='%2325bd5c' d='M3 17h12v12H3z'/%3E%3Cpath fill='%23ff2f87' d='M19 17h9l-3 4 3 4h-7v5h-2z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.className = 'js' + (matchMedia('(prefers-reduced-motion: reduce)').matches ? ' still' : '');</script>
+<script defer src="../shared/score.js"></script>
+<script defer src="../shared/sound.js" data-cue="lawn"></script>
 </head>
 <body>
 
@@ -23,6 +25,7 @@
 
       <div class="notice" id="notice">
         <i class="stake"></i>
+        <button type="button" class="notice-sound" data-sound="all" aria-pressed="false" hidden>Sound <span data-sound-word>off</span></button>
         <p class="notice-to">To Mr. and Mrs. Harper,<br><cite>Fun with Dick and Jane</cite>, 2005</p>
         <p class="notice-main">We have come for the lawn.</p>
         <p>Please scroll when you are ready. We can wait.</p>
@@ -143,6 +146,7 @@
         <div><dt>Grower</dt><dd>Dean Parisot, director</dd></div>
         <div><dt>Flowers</dt><dd>Jim Carrey, T&eacute;a Leoni</dd></div>
         <div><dt>Height</dt><dd>91 minutes</dd></div>
+        <div data-sound-slot hidden><dt>Sound</dt><dd><button type="button" class="packet-sound" data-sound="all" aria-pressed="false" aria-label="Sound"><span data-sound-word>off</span></button></dd></div>
       </dl>
       <p class="label-small">Unofficial fan page. Not affiliated with or endorsed by the film&rsquo;s makers or rights holders.</p>
     </footer></div>
