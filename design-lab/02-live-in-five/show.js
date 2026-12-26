@@ -223,6 +223,7 @@
       const size = ph ? Math.max(13, Math.min(room / .72, tall / em)) : Math.max(17, W * .0132, Math.min(room / em, tall / .7));
       num.style.transform = (ph ? `translate3d(${(-size * .7).toFixed(1)}px,0,0) rotate(90deg) ` : '') + `scale(${(size / 100).toFixed(4)})`;
       quote.style.transform = ph ? `translate3d(-13px,${(-size * em - 9).toFixed(1)}px,0) rotate(90deg)` : `translate3d(0,${(-size * .7 - 8).toFixed(1)}px,0)`;
+      const bare = G > W - 12; if (num.dataset.bare !== String(bare)) { num.dataset.bare = quote.dataset.bare = bare; }   // no wall behind it yet: it needs its own plate
       return { G, inset };
     }
 
