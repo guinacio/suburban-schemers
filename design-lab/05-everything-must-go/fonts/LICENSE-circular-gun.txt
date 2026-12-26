@@ -1,0 +1,7 @@
+Circular Gun was drawn for this page in 2026 and is licensed under the SIL Open Font License, Version 1.1.
+https://openfontlicense.org
+
+circular-any.woff2 is Anybody (The Anybody Project Authors), renamed, with its vertical metrics trimmed to the capitals.
+circular-copy.woff2 is Special Gothic (The Special Gothic Project Authors), renamed, weight axis only.
+The three *-no-e.woff2 files hold an E with the right width and no ink. That is how the letter E is sold.
+See LICENSE-anybody.txt and LICENSE-special-gothic.txt.
