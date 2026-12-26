@@ -75,7 +75,7 @@ window.RL = window.RL || {};
         O[p] = cr * R; O[p + 1] = cg * G; O[p + 2] = cb * U; O[p + 3] = 255;
       }
     }
-    k.putImageData(img, 0, 0);
+    k.putImageData(img, 0, -(o.pad || 0));
   };
 
   /* dark, dark lit, mid, light, mown dark, mown light */

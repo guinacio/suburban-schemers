@@ -85,13 +85,13 @@ window.RL = window.RL || {};
 
   /* copy the picture just drawn into a 2D canvas, without making anybody wait for the graphics card */
   P.print = function (c) {
-    var gl = this.gl, w = this.canvas.width, h = this.canvas.height, b = gl.createBuffer(), s, k = c.getContext('2d'); c.width = w; c.height = h;
+    var E = this, gl = this.gl, w = this.canvas.width, h = this.canvas.height, b = gl.createBuffer(), s, k = c.getContext('2d'); c.width = w; c.height = h;
     gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); gl.bufferData(gl.PIXEL_PACK_BUFFER, w * h * 4, gl.STREAM_READ); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, 0); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
-    s = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush();
+    s = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); E.drying = (E.drying || 0) + 1;
     (function wait() {
       if (gl.isContextLost()) return; if (gl.clientWaitSync(s, 0, 0) === gl.TIMEOUT_EXPIRED) { setTimeout(wait, 12); return; }
       var im = k.createImageData(w, h), row = w * 4, up = new Uint8Array(row * h), y; gl.deleteSync(s); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, up); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); gl.deleteBuffer(b);
-      for (y = 0; y < h; y++) im.data.set(up.subarray(y * row, y * row + row), (h - 1 - y) * row); k.putImageData(im, 0, 0);
+      for (y = 0; y < h; y++) im.data.set(up.subarray(y * row, y * row + row), (h - 1 - y) * row); k.putImageData(im, 0, 0); E.drying--;
     })();
   };
 

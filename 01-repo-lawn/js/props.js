@@ -21,13 +21,13 @@ window.RL = window.RL || {};
   P.tube = function (path, r, col, h, soil) {
     var c = this.c, z = this.z; [c, z].forEach(function (k) { k.lineCap = 'round'; k.lineJoin = 'round'; });
     c.strokeStyle = col; c.lineWidth = r * 2; c.stroke(path);
-    for (var i = 0; i <= 8; i++) { var f = i / 8; z.strokeStyle = hv(h * (.25 + .75 * Math.sqrt(1 - (1 - f) * (1 - f))), soil); z.lineWidth = r * 2 * Math.max(.05, 1 - f); z.stroke(path); }
+    for (var i = 0, n = this.fine || 8; i <= n; i++) { var f = i / n; z.strokeStyle = hv(h * (.25 + .75 * Math.sqrt(1 - (1 - f) * (1 - f))), soil); z.lineWidth = r * 2 * Math.max(.05, 1 - f); z.stroke(path); }
   };
   /* flat-topped plate with a rounded edge */
   P.plate = function (path, bevel, col, h, soil, clean) {
     var c = this.c, z = this.z; c.fillStyle = col; c.fill(path);
     z.save(); z.clip(path); z.fillStyle = typeof soil === 'object' && soil ? soil : hv(h, soil, clean); z.fill(path);
-    if (!(typeof soil === 'object' && soil)) for (var i = 8; i > 0; i--) { var f = i / 9; z.strokeStyle = hv(h * (.3 + .7 * Math.sqrt(1 - (1 - f) * (1 - f))), soil, clean); z.lineWidth = bevel * 2 * i / 8; z.stroke(path); }
+    if (!(typeof soil === 'object' && soil)) for (var n = this.fine || 8, i = n; i > 0; i--) { var f = i / (n + 1); z.strokeStyle = hv(h * (.3 + .7 * Math.sqrt(1 - (1 - f) * (1 - f))), soil, clean); z.lineWidth = bevel * 2 * i / n; z.stroke(path); }
     z.restore();
   };
   P.hollow = function (path, h, soil) { this.z.fillStyle = hv(h, soil || 0); this.z.fill(path); };
@@ -92,12 +92,18 @@ window.RL = window.RL || {};
     });
   };
   /* stepping stone; the DOM sets the words on it */
-  P.stone = function (x, y, w, h, seed) {
-    var r = RL.rng(seed), n = 8, pts = [], i;
-    for (i = 0; i < n; i++) { var a = (i + r() * .5) / n * PI2, sx = Math.cos(a), sy = Math.sin(a), k = Math.pow(Math.pow(Math.abs(sx), 5) + Math.pow(Math.abs(sy), 5), -1 / 5); pts.push([x + sx * k * w / 2 * (.95 + r() * .07), y + sy * k * h / 2 * (.94 + r() * .08)]); }
+  P.stone = function (x, y, w, h, seed, bevel) {
+    var r = RL.rng(seed), n = 22, pts = [], i;
+    for (i = 0; i < n; i++) { var a = (i + r() * .6) / n * PI2, sx = Math.cos(a), sy = Math.sin(a), k = Math.pow(Math.pow(Math.abs(sx), 5) + Math.pow(Math.abs(sy), 5), -1 / 5); pts.push([x + sx * k * w / 2 * (.975 + r() * .03), y + sy * k * h / 2 * (.955 + r() * .05)]); }
     var p = new Path2D(), m = function (a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }, s = m(pts[n - 1], pts[0]); p.moveTo(s[0], s[1]);
     for (i = 0; i < n; i++) { var e = m(pts[i], pts[(i + 1) % n]); p.quadraticCurveTo(pts[i][0], pts[i][1], e[0], e[1]); }
-    var v = 134 + r() * 16 | 0; this.plate(p, 15, 'rgb(' + (v - 2) + ',' + (v + 2) + ',' + (v - 3) + ')', .84, 0, 1);
+    var v = 134 + r() * 16 | 0; this.plate(p, bevel || 15, 'rgb(' + (v - 2) + ',' + (v + 2) + ',' + (v - 3) + ')', .84, 0, 1);
+  };
+  /* a crack down a stone: the client is recovering, the stone is not */
+  P.crack = function (x, y, w, h, t) {
+    var r = RL.rng(8), p = new Path2D(), n = 13, q = [], i; for (i = 0; i <= n; i++) q.push([x + (r() - .5) * w + Math.sin(i * .7) * w * .5, y + h * i / n]);
+    p.moveTo(q[0][0], q[0][1]); q.forEach(function (v) { p.lineTo(v[0], v[1]); }); for (i = n; i >= 0; i--) p.lineTo(q[i][0] + t * (.35 + 1.1 * r()), q[i][1] + (r() - .5) * t); p.closePath();
+    this.c.fillStyle = '#2b2119'; this.c.fill(p); this.hollow(p, .30, 0);
   };
   P.tubeRect = function (x, y, r, h) {
     var c = this.c, z = this.z; c.fillStyle = '#dadcd3'; c.fillRect(x - r, y, r * 2, h);
