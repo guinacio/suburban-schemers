@@ -1,4 +1,4 @@
-/* The sale's diegetic sound bus, shared with the opt-in audio drawer. */
+/* The sale's noises, played by the shared sound script: silent until the visitor turns sound on. */
 (() => {
   EMG.quiet = false;
   const call = (name, ...args) => { if (!EMG.quiet) window.HarperAudio?.effect(name, ...args); };

@@ -1,529 +1,178 @@
-/* Fictional comic scene beats; no real-world tactics. */
+/* The scheme generator's stock of lines. Every line is one or more whole sentences, so nothing is ever joined mid-sentence.
+   {k} the person in the way, {K} the same at the start of a sentence, {p} the place (always after "in"), {l} what you came for, {x} the reader's own item in quotes.
+   Each unsold item can open the job, help in the middle, or get you out. `at` holds what it does to one particular mark. */
 EMG.lines = {
-  "items": {
-    "tv": {
-      "kit": "The television. It takes two to carry, which is both of them.",
-      "open": [
-        "The television starts showing Dick's interview. Dick asks whether anyone has the remote."
-      ],
-      "mid": [
-        "Jane turns the volume down. It has been like this since the news."
-      ],
-      "out": [
-        "They leave with the television after discovering it belongs to them."
-      ],
-      "at": {}
-    },
-    "car": {
-      "kit": "The saloon, and a note of where you left it.",
-      "open": [
-        "They arrive in a silver saloon. Both wave at another silver saloon."
-      ],
-      "mid": [
-        "Dick spends the rest of the scene looking for the parking ticket."
-      ],
-      "out": [
-        "Jane takes the keys. Dick takes the floor mats."
-      ],
-      "at": {}
-    },
-    "espresso": {
-      "kit": "The espresso machine, descaled.",
-      "open": [
-        "Jane sets down the espresso machine. Everyone in the scene orders one."
-      ],
-      "mid": [
-        "The machine makes a noise like the Globodyne helicopter."
-      ],
-      "out": [
-        "They have served eleven coffees. Nobody has paid for the milk."
-      ],
-      "at": {}
-    },
-    "collar": {
-      "kit": "The dog collar.",
-      "open": [
-        "The dog collar sits on the counter. The dog is elsewhere, enjoying the silence."
-      ],
-      "mid": [
-        "Dick reads the warranty. Jane tells him the dog has already read it."
-      ],
-      "out": [
-        "They put it away. The dog has vetoed the sequel."
-      ],
-      "at": {}
-    },
-    "wig": {
-      "kit": "The wig and the moustache. See under Disguise.",
-      "open": [
-        "Dick arrives with magnificent black hair. Jane thinks it suits him."
-      ],
-      "mid": [
-        "Someone asks whether the wig is for sale. Dick is visibly offended."
-      ],
-      "out": [
-        "Jane carries the moustache home in a small paper bag."
-      ],
-      "at": {}
-    },
-    "e": {
-      "kit": "One letter E. Three good prongs.",
-      "open": [
-        "The letter E falls out of the title card."
-      ],
-      "mid": [
-        "The clerk reads the word RECEIPT without its E's. The director calls cut."
-      ],
-      "out": [
-        "Dick puts the E back in upside down."
-      ],
-      "at": {}
-    },
-    "head": {
-      "kit": "The headline. Sixteen letters, to be carried at shoulder height.",
-      "open": [
-        "Their headline blows into the scene. Nobody can see the actors."
-      ],
-      "mid": [
-        "The headline demands a close-up in Dick's contract."
-      ],
-      "out": [
-        "They carry the headline off. It has a better agent."
-      ],
-      "at": {}
-    },
-    "menu": {
-      "kit": "The menu. Four choices.",
-      "open": [
-        "The menu appears. It contains account statements instead of dinner."
-      ],
-      "mid": [
-        "Jane orders a refund. The waiter says it comes with fries."
-      ],
-      "out": [
-        "Dick leaves a review of the typeface."
-      ],
-      "at": {}
-    },
-    "red": {
-      "kit": "The colour red. One coat.",
-      "open": [
-        "The colour red turns up late, in a red suit."
-      ],
-      "mid": [
-        "The director discovers the entire set is orange without it."
-      ],
-      "out": [
-        "They take red back to the clearance sale."
-      ],
-      "at": {}
-    },
-    "bold": {
-      "kit": "Bold type, for emphasis.",
-      "open": [
-        "Dick's name suddenly appears in bold on his old business card."
-      ],
-      "mid": [
-        "Jane's name is a little bolder. Dick does not object."
-      ],
-      "out": [
-        "The closing credits run in regular weight."
-      ],
-      "at": {}
-    },
-    "pics": {
-      "kit": "Pictures, seven, including one of the squirt gun.",
-      "open": [
-        "The picture of the television shows the picture of the television."
-      ],
-      "mid": [
-        "The editor gets stuck in the frame. Jane taps the screen."
-      ],
-      "out": [
-        "The camera crew call it a day."
-      ],
-      "at": {}
-    },
-    "margin": {
-      "kit": "One right margin, folded.",
-      "open": [
-        "The right margin arrives with a small suitcase."
-      ],
-      "mid": [
-        "Everyone drifts to the left. Jane asks for another take."
-      ],
-      "out": [
-        "The margin insists they leave room in the credits."
-      ],
-      "at": {}
-    },
-    "cursor": {
-      "kit": "The cursor. It points.",
-      "open": [
-        "The cursor lands on Dick's forehead."
-      ],
-      "mid": [
-        "Nobody can work out who is driving it."
-      ],
-      "out": [
-        "The cursor waves goodbye before the credits."
-      ],
-      "at": {}
-    },
-    "grid": {
-      "kit": "The grid. Twenty-four columns. Do not let go of it.",
-      "open": [
-        "The grid arrives in pieces. The actors politely wait."
-      ],
-      "mid": [
-        "The set collapses into a heap of columns."
-      ],
-      "out": [
-        "Jane asks the art department to invoice the bank."
-      ],
-      "at": {}
-    },
-    "caps": {
-      "kit": "Capital letters, twenty-six.",
-      "open": [
-        "The capital letters insist they have seniority."
-      ],
-      "mid": [
-        "Dick introduces himself in lower case."
-      ],
-      "out": [
-        "The title card has a quiet breakdown."
-      ],
-      "at": {}
-    },
-    "space": {
-      "kit": "Gaps, assorted.",
-      "open": [
-        "The spaces have all been cast as extras."
-      ],
-      "mid": [
-        "Without them, Jane's line takes up half the room."
-      ],
-      "out": [
-        "The crew put a space between takes."
-      ],
-      "at": {}
-    },
-    "paper": {
-      "kit": "One plain white background.",
-      "open": [
-        "The background turns up carrying the foreground."
-      ],
-      "mid": [
-        "Dick is alarmed to discover the back of the page."
-      ],
-      "out": [
-        "The background stays behind when the others go."
-      ],
-      "at": {}
-    },
-    "cents": {
-      "kit": "The cents, in a sock.",
-      "open": [
-        "The cents count themselves out on the table."
-      ],
-      "mid": [
-        "Dick explains compound interest to the change."
-      ],
-      "out": [
-        "Everyone takes a bow. The cents barely reach the floor."
-      ],
-      "at": {}
-    },
-    "rules": {
-      "kit": "Ruled lines, 41 metres, coiled.",
-      "open": [
-        "The ruled lines form an impressive queue."
-      ],
-      "mid": [
-        "The lines argue about who is next."
-      ],
-      "out": [
-        "Jane straightens the last line before the lights come up."
-      ],
-      "at": {}
-    },
-    "semi": {
-      "kit": "One semicolon; handle with care.",
-      "open": [
-        "The semicolon enters with its two pieces in separate cars."
-      ],
-      "mid": [
-        "The director asks for one complete sentence."
-      ],
-      "out": [
-        "They reunite in the credits."
-      ],
-      "at": {}
-    },
-    "sentence": {
-      "kit": "One short sentence, unused.",
-      "open": [
-        "One sentence walks slowly onto the set."
-      ],
-      "mid": [
-        "Dick tries to interrupt. It is a full sentence."
-      ],
-      "out": [
-        "Jane gives the sentence a round of applause."
-      ],
-      "at": {}
-    },
-    "noise": {
-      "kit": "The noise. One, loud.",
-      "open": [
-        "A click comes in from off camera."
-      ],
-      "mid": [
-        "The audio engineer is the only one who can hear it."
-      ],
-      "out": [
-        "The noise leaves, and nobody notices until the end."
-      ],
-      "at": {}
-    },
-    "focus": {
-      "kit": "The focus ring, ex-display.",
-      "open": [
-        "The focus ring is mistaken for a prop from a science fiction film."
-      ],
-      "mid": [
-        "Dick looks sharp. Jane looks sharper."
-      ],
-      "out": [
-        "The camera crew thank the ring and let it go."
-      ],
-      "at": {}
-    },
-    "footer": {
-      "kit": "The footer, for the end.",
-      "open": [
-        "The footer arrives while the first scene is still being shot."
-      ],
-      "mid": [
-        "Dick starts thanking everybody in the wrong order."
-      ],
-      "out": [
-        "The credits roll. The footer has been ready all afternoon."
-      ],
-      "at": {}
-    }
+  items: {
+    tv: { kit: 'The television. It takes two to carry, which is both of them.',
+      open: ['Carry the television in through the front door. Nobody has ever stopped two people carrying a television in.'],
+      mid: ['Get behind the television and read out the demand. {K} thinks it is the news, and believes it.'],
+      out: ['Leave with the television. If anybody asks, you are returning it.'],
+      at: { kostmart: ['mid', 'Do not put the television down in Electricals. You will never find it again.'], jack: ['mid', 'Leave the television on where Jack can see it. He stops to watch himself. He always does.'], neighbours: ['open', 'Offer to lend the neighbours your television. They let you in, they thank you, and they make room for it.'] } },
+    car: { kit: 'The saloon, and a note of where you left it.',
+      open: ['Park the saloon outside with the engine running. There are four more like it outside. Make a note.'],
+      mid: ['Set off the alarm on the saloon to clear the room. Dick goes out to see who is stealing it.'],
+      out: ['Run to the saloon. That is not your saloon. Run to the next one.'],
+      at: { neighbours: ['out', 'Drive home in the saloon. It is eleven metres. Dick indicates.'], jack: ['open', 'Park the saloon across the front of the helicopter. It is the first time either of them has been in his way.'] } },
+    espresso: { kit: 'The espresso machine, descaled.',
+      open: ['Plug in the espresso machine by the door. Nothing can be heard over it, including you.'],
+      mid: ['Jane makes {k} a cappuccino, to settle everybody. It takes four minutes, and it is very good.'],
+      out: ['Go back for the espresso machine. Go back again for the milk.'],
+      at: { coffee: ['open', 'Carry the espresso machine in. They think you have come to mend theirs. Dick mends theirs.'], bank: ['mid', 'Put the espresso machine on the counter. There are now two queues, and yours is longer than the Petersons’.'] } },
+    collar: { kit: 'The dog collar, on Dick. The button, with Jane.',
+      open: ['Dick wears the dog collar, so that Jane can hurry him up from across the street.'],
+      mid: ['Whenever Dick begins to apologise, Jane presses the button for the collar. She presses it eleven times.'],
+      out: ['Somebody sits on the button for the collar. Dick is the first one out.'],
+      at: { jack: ['mid', 'Dick has not forgiven Jack, and says so for some time. Jane has the button for the collar. She lets him finish.'] } },
+    wig: { kit: 'The wig and the moustache. See under Disguise.',
+      open: ['Dick puts on the wig. Jane puts on the moustache. Nobody mentions how well it suits him.'],
+      mid: ['{K} admires the wig. Dick says where he has it done. That is now evidence.'],
+      out: ['Change disguises round the corner. The police are looking for the same two people the other way round.'],
+      at: { coffee: ['mid', 'They ask for a name for the cup. Dick, in the wig, has not thought of one. He says “Dick”, but higher.'] } },
+    e: { kit: 'One letter E. Three good prongs.',
+      open: ['Wedge the door open with the letter E. It has three prongs, which is two more than a wedge.'],
+      mid: ['You are holding the only letter E in {p}. {K} tries to shout for help, and cannot spell it.'],
+      out: ['Drop the letter E behind you. It lands prongs up.'],
+      at: { bank: ['mid', 'The Petersons’ note says THIS IS A ROBBRY. Yours has the E. The teller goes with yours.'] } },
+    head: { kit: 'The headline. Sixteen letters, to be carried at shoulder height.',
+      open: ['Carry the headline in over your heads. It says EVERYTHING MUST GO, so that is the talking done.'],
+      mid: ['Lay the headline across the doorway. Anybody who wants to leave has to read it first.'],
+      out: ['Throw the headline behind you, one letter at a time. Dick goes back to put them in order.'],
+      at: { kostmart: ['open', 'Hang the headline over the doors. By the time the manager has taken it down, everything has gone, and none of it to you.'] } },
+    menu: { kit: 'The menu. Four choices.',
+      open: ['Give {k} the menu. While {k} is choosing, nobody is watching the door.'],
+      mid: ['Ask {k} to choose from the menu: Goods, Fittings, Account or Returns. On no account let it be Returns.'],
+      out: ['Take the menu with you. Without it, nobody in {p} can find the way out.'],
+      at: { coffee: ['open', 'Swap their menu for yours. Somebody orders a large Account. You have about a minute.'] } },
+    red: { kit: 'The colour red. One coat.',
+      open: ['Paint the doorway red. People take it for a sale and form a queue. Two more will not be noticed.'],
+      mid: ['Show {k} the colour red, all of it at once. {K} has to sit down.'],
+      out: ['Turn all the lights red behind you. The police are very law-abiding.'],
+      at: { jack: ['mid', 'Show Jack a column of figures in red. He asks what it means. While somebody explains it to him, take the form.'] } },
+    bold: { kit: 'Bold type, for emphasis.',
+      open: ['Walk in in bold. It is the same walk, but people move.'],
+      mid: ['Say “please” in bold. It is the nearest thing to a threat that either of them has.'],
+      out: ['Once you are outside, go back to regular. Nobody ever remembers regular.'], at: {} },
+    pics: { kit: 'Pictures, seven, including one of the squirt gun.',
+      open: ['Hold up the picture of the squirt gun. It is a good deal more frightening than the squirt gun.'],
+      mid: ['Prop the picture of the television in front of the camera. Security will watch it all night.'],
+      out: ['Hide behind the picture of the lawn. Give Dick a minute. He misses it.'],
+      at: { neighbours: ['mid', 'Show them the picture of your lawn, from before. They say it was a lovely lawn. This takes the rest of the evening.'] } },
+    margin: { kit: 'One right margin, folded.',
+      open: ['Stand in the right margin until it is quiet. Nobody has ever looked there.'],
+      mid: ['Unfold the right margin between you and {k}. {K} waits politely on the other side of it.'],
+      out: ['Leave by the right margin. It is narrow. Allow five minutes for “after you”.'],
+      at: { jack: ['open', 'Wait for Jack in the right margin. It is where he wrote what he was going to do with the shares.'] } },
+    cursor: { kit: 'The cursor. It points.',
+      open: ['Point the cursor at {k}. Everybody looks where it points, and nobody looks at you.'],
+      mid: ['Put the cursor on {l}, and drag. This is how it is done by people with offices.'],
+      out: ['Turn the cursor into an hourglass. Everybody waits. They always do.'], at: {} },
+    grid: { kit: 'The grid. Twenty-four columns. Do not let go of it.',
+      open: ['Lay the grid over the floor plan. You are in column four. {K} is in column nine. Nobody can explain the man in column seven.'],
+      mid: ['Stand the grid across the doorway, as bars. You are now locked in with {k}. It was a good idea up to there.'],
+      out: ['Let go of the grid. Everything falls down. Walk out normally.'], at: {} },
+    caps: { kit: 'Capital letters, twenty-six.',
+      open: ['Give {k} a note in capital letters. It says PLEASE.'],
+      mid: ['Count out the capital letters in front of {k}, slowly, all twenty-six. {K} begins to think this is a professional job.'],
+      out: ['Tip the capital letters down the steps behind you. The O goes furthest.'], at: {} },
+    space: { kit: 'Gaps, assorted.',
+      open: ['Slip in through the gap between two words. Breathe in first.'],
+      mid: ['Put a gap between {k} and the alarm. Put in another. Keep going until it is a long way.'],
+      out: ['Leave a gap where you were standing. It should hold them for a while.'], at: { bank: ['open', 'There is a gap in the queue behind Oz Peterson. Put it there yourself, then stand in it.'] } },
+    paper: { kit: 'One plain white background.',
+      open: ['Put up the background behind you. As far as the cameras can tell, you were never in {p}. You were having your passports done.'],
+      mid: ['Fade into the background. Jane is good at this. Dick waves.'],
+      out: ['Throw the background over the car. It is now a plain white area with wheels.'], at: {} },
+    cents: { kit: 'The cents, in a sock.',
+      open: ['Drop the cents as you go in. Everybody bends down. You are now the tallest people in {p}.'],
+      mid: ['Put the cents in a sock. You now have a weapon, and one cold foot.'],
+      out: ['Throw the cents behind you. Do not let Dick pick them up.'],
+      at: { kostmart: ['mid', 'Pay for a pencil in cents, one at a time. By the fortieth, they would give you the takings to stop.'], jack: ['mid', 'Hand Jack one cent. He looks at it for a long time. He has only ever met them in groups.'] } },
+    rules: { kit: 'Ruled lines, 41 metres, coiled.',
+      open: ['Rule a line on the floor and ask everybody to stand behind it. People will stand behind any line.'],
+      mid: ['Tie {k} up with the ruled lines. They are hairlines, so ask {k} not to move.'],
+      out: ['Draw a line under the whole business, and leave.'], at: { jack: ['open', 'Show Jack the ruled lines. He asks what they are for. You had rather suspected this.'] } },
+    semi: { kit: 'One semicolon; handle with care.',
+      open: ['Say “Nobody move”, and then use the semicolon. Everybody waits for the second half.'],
+      mid: ['Pick the lock with the semicolon. Use the comma end.'],
+      out: ['Put the semicolon in the road behind you. Traffic has to pause; it does not have to stop.'], at: {} },
+    sentence: { kit: 'One short sentence, unused.',
+      open: ['Say the sentence: “This sentence is for sale.” Nobody knows what it means. That is worth about four seconds.'],
+      mid: ['Keep the sentence in your pocket. If this goes badly, a judge will offer you a longer one.'],
+      out: ['Finish the sentence before you go. It is only polite.'], at: {} },
+    noise: { kit: 'The noise. One, loud.',
+      open: ['Make the noise, once. {K} has seen films, and puts both hands up.'],
+      mid: ['Dick is looking after the noise. Dick drops the noise.'],
+      out: ['Send the noise out of the front. You go out of the back.'], at: {} },
+    focus: { kit: 'The focus ring, ex-display.',
+      open: ['Put the focus ring round {k}. Everything else in {p} is now slightly out of focus, including you.'],
+      mid: ['Dick is holding the focus ring when he kneels to tie his shoe. {K} says yes.'],
+      out: ['Leave the focus ring on the floor. It is the first thing they will look at.'], at: {} },
+    footer: { kit: 'The footer, for the end.',
+      open: ['Go in at the very bottom, through the footer. Nobody reads that far down.'],
+      mid: ['Read {k} the small print in the footer until somebody gives in.'],
+      out: ['Put the footer down at the end of the street. People will assume that is where it ended.'], at: { bank: ['mid', 'Read the bank its own small print, from the footer. It turns out they can do this to anybody.'] } }
   },
-  "own": {
-    "open": [
-      "Dick arrives carrying {x}. Jane asks whether it is included in the budget."
-    ],
-    "mid": [
-      "{K} asks what {x} does. Dick reads the label aloud."
-    ],
-    "out": [
-      "Jane takes {x} home. It has its own credit."
-    ]
+  own: { open: ['Walk in carrying {x}. Carry it as though you always do.', 'Hold {x} in front of your faces. It is not a mask, but nobody will remember your faces.'], mid: ['Put {x} down in front of {k} and say nothing. Let {k} wonder.', 'Ask {k} to look after {x} for a moment. That is both of {k}’s hands dealt with.'], out: ['Leave {x} behind. It cannot be traced to you unless somebody has read this page.', 'Go back for {x}. You said you would look after it.'] },
+  none: {
+    // nothing left to bring; or things left, and none of them chosen
+    sold: ['You have sold everything else, so go in empty-handed. Dick says it is more honest.', 'This step needed equipment. Stand there for as long as it would have taken.', 'Pat your pockets, both of you, for longer than is comfortable. Then begin.', 'There was going to be a distraction. You sold the distraction. Go in as you are.'],
+    spare: ['You have left everything at home, where it is safe, unless somebody robs the house.', 'You came without equipment. Dick keeps his hands where he can see them.', 'You decided to travel light. Decide it again at the door.'],
+    out: ['Leave. There is nothing to carry, which at least is quick.', 'Go home. You know the way, and it is still yours until the end of the week.', 'Walk out backwards. From outside it looks like two people arriving.', 'Run. Then remember that you live here, and wave.']
   },
-  "none": {
-    "sold": [
-      "Everything has been sold. The actors enter empty-handed.",
-      "No props remain. Dick mimes the entire budget."
-    ],
-    "spare": [
-      "They left the props at home. No one has the number for the prop department.",
-      "Dick checks the inventory. It is an empty sheet."
-    ],
-    "out": [
-      "They leave the scene and return for the credits.",
-      "Jane asks whether the actors are being paid."
-    ]
-  },
-  "habits": [
-    [
-      "Dick apologises to {k}. {K} apologises to Dick. Nobody has a complaint."
-    ],
-    [
-      "Dick gives a statement to the camera. He loses his place on his own name."
-    ],
-    [
-      "Jane asks what the company does. Everyone looks at Dick."
-    ],
-    [
-      "Dick pulls the wrong chair out. Jane takes it."
-    ],
-    [
-      "Someone requests a receipt. Jane produces one for the prop table."
-    ],
-    [
-      "Dick says, \"Have a nice day.\" Nobody has called cut."
-    ],
-    [
-      "Jane makes sure the old lady has a seat. Dick carries the shopping bag."
-    ],
-    [
-      "Dick thanks the extras, the crew and the weather."
-    ],
-    [
-      "The director asks for less. Dick tries considerably less."
-    ],
-    [
-      "Jane says, \"Everybody stay calm.\" She means Dick."
-    ],
-    [
-      "The two wait for the closing credits. The camera is still rolling."
-    ]
+  habits: [
+    ['Dick apologises to {k}. {K} apologises to Dick. Allow ten minutes.'],
+    ['An old lady comes in. One of them carries her bags, one of them takes her arm, and for some time nobody is doing the robbery.', 'neighbours', 'jack'],
+    ['Dick drops the squirt gun. He picks it up and drops the bag. You had better hold things.', 'jack'],
+    ['Jane explains about the lawn, then about the shares, then about the lawn again. {K} is now on your side, and wants to talk.', 'jack'],
+    ['Somebody is going to say “Have a nice day”. It will be Dick.'],
+    ['{K} tries to escape. Jane holds the door.', 'jack'],
+    ['Dick finds the lift. It is one floor, but he is singing, and he finishes the song.', 'neighbours', 'coffee', 'kostmart'],
+    ['Dick thanks {k} for being so good about it. Jane thanks {k}. You may as well thank {k}.'],
+    ['While she waits, Jane puts all the leaflets straight. That is one fingerprint per leaflet.', 'neighbours', 'jack'],
+    ['Dick asks {k} whether this is a bad time. {K} says it is, a little. You all agree to be quick.'],
+    ['Jane says, “Everybody stay calm.” She means Dick.'],
+    ['Dick reads out the plan to check where you are. He reads out all of it.'],
+    ['There is a survey. Dick says he was very satisfied, so far.', 'neighbours', 'jack'],
+    ['Synchronise watches. You sold the watches. Agree on “about now”.']
   ],
-  "disguise": [
-    "Wardrobe has supplied two name badges. Neither fits.",
-    "Business suits from Act One. Dick still has his visitor pass.",
-    "Matching sunglasses from Props. Jane gets the nicer pair."
-  ],
-  "disguiseWig": [
-    "A wig for Dick, a moustache for Jane. Wardrobe declines further comment."
-  ],
-  "disguiseSold": "The wig was sold. Wardrobe is making do with a headband.",
-  "marks": {
-    "kostmart": {
-      "title": "KostMart",
-      "k": "the greeter",
-      "p": "KostMart",
-      "l": "the takings",
-      "approach": [
-        "Dick is back at KostMart. The greeter says he remembers him."
-      ],
-      "weak": [
-        "Dick tries smiling professionally. The manager clocks him in by mistake."
-      ],
-      "demand": [
-        "Jane asks the manager for Dick's old name badge."
-      ],
-      "wrong": [
-        "Dick is offered a shift. It starts immediately."
-      ],
-      "exit": [
-        "They leave with a shopping bag full of returned props."
-      ],
-      "took": [
-        [
-          0,
-          "Dick has been paid in employee discount vouchers."
-        ],
-        [
-          8.5,
-          "Fictional proceeds from returning the prop trolley."
-        ]
-      ]
-    },
-    "coffee": {
-      "title": "The coffee shop",
-      "k": "the barista",
-      "p": "the coffee shop",
-      "l": "the tip jar",
-      "approach": [
-        "The scene opens at Bean Counters. Dick orders before Jane can speak."
-      ],
-      "weak": [
-        "The barista asks Dick how to spell his name. He spells the entire surname."
-      ],
-      "demand": [
-        "Jane asks for the receipt. The barista hands over a loyalty card instead."
-      ],
-      "wrong": [
-        "Dick has bought two coffees and applied for a job."
-      ],
-      "exit": [
-        "They sit down outside. It is the first break either has had."
-      ],
-      "took": [
-        [
-          0,
-          "Two coffees and a loyalty stamp."
-        ],
-        [
-          3.75,
-          "Loose change from the sofa."
-        ]
-      ]
-    },
-    "neighbours": {
-      "title": "The neighbours",
-      "k": "the neighbour",
-      "p": "the house next door",
-      "l": "the good sprinkler",
-      "approach": [
-        "The Harpers are invited next door. There is a spectacular lawn."
-      ],
-      "weak": [
-        "The neighbour asks if they have finished the pool. There is a long pause."
-      ],
-      "demand": [
-        "Jane asks to borrow a cup of sugar. A casserole appears."
-      ],
-      "wrong": [
-        "Dick promises to return the dish. He has already forgotten which dish."
-      ],
-      "exit": [
-        "They go home with leftovers. The lawn is still there next door."
-      ],
-      "took": [
-        [
-          0,
-          "One casserole. The dish has to go back."
-        ]
-      ]
-    },
-    "bank": {
-      "title": "The bank",
-      "k": "the teller",
-      "p": "the bank",
-      "l": "the money",
-      "approach": [
-        "Oz and Debbie are already in the bank when the scene opens."
-      ],
-      "weak": [
-        "Dick and Jane join the queue. The Petersons have matching outfits."
-      ],
-      "demand": [
-        "The teller asks everybody to wait while she counts the paperwork."
-      ],
-      "wrong": [
-        "Dick fills in a customer satisfaction card in very small handwriting."
-      ],
-      "exit": [
-        "The scene ends with a free calendar and two very tired extras."
-      ],
-      "took": [
-        [
-          0,
-          "A free calendar, not the pension."
-        ]
-      ]
-    },
-    "jack": {
-      "title": "Jack McCallister",
-      "k": "Jack",
-      "p": "the lobby",
-      "l": "the form",
-      "approach": [
-        "Jack McCallister walks onto the set. His helicopter has a separate dressing room."
-      ],
-      "weak": [
-        "The camera lingers on a stack of paperwork. Dick loses his place in the script."
-      ],
-      "loses": [
-        "Dick drops the prop certificate. The continuity supervisor asks for another copy."
-      ],
-      "demand": [
-        "Jack reads the revised statement on live television. He looks surprised at his own generous donation."
-      ],
-      "wrong": [
-        "Jane waits for the camera light to go out. Dick waves."
-      ],
-      "exit": [
-        "The credits roll on the restored employee pension."
-      ],
-      "took": []
-    }
+  disguise: ['One pair of tights, shared. Stand close together.', 'A paper bag each. Dick has cut holes in his for the ears.', 'Name badges. One says “Not Dick”. One says “Not Jane”.', 'The good suits, from when there was a job. Nobody looks at a suit.', 'Voice scramblers. Witnesses will describe two very deep voices saying thank you.', 'Sunglasses. It is night. Mind the step.'],
+  disguiseWig: ['Dick in the wig, Jane in the moustache, both on the voice scrambler. You come as you are.', 'The wig for Dick. The moustache for Jane. They have stopped discussing it.'],
+  disguiseSold: 'You bought the wig, so it is one pair of tights, shared. Stand close together.',
+  marks: {
+    kostmart: { title: 'KostMart', k: 'the greeter', p: 'KostMart', l: 'the takings',
+      approach: ['Get to KostMart at ten to midnight. The doors open by themselves, which Dick takes as encouragement.', 'Go in through Gardens. There is turf on offer. Keep Dick away from the turf.', 'Dick was the greeter here, for a very short time. Use the other door.', 'Take a trolley. Nobody with a trolley has ever been a criminal. It will pull to the left.'],
+      weak: ['The weak point is the greeters. They are paid to be pleased to see you.', 'Ask for a price check on aisle nine. Nobody has ever come back from one of those.', 'The cameras all point at the staff. It is the staff that KostMart worries about.'],
+      demand: ['Jane shows the greeter the squirt gun. The greeter says, “Welcome to KostMart.”', 'Join the queue for the till that you are going to rob. Wait your turn. Somebody has a coupon.', 'Dick asks for the money, please, and a bag, please. There is a charge for the bag.'],
+      wrong: ['Dick drops the squirt gun in Toys. There are four hundred of them in Toys.', 'The manager recognises Dick, and gives him a shift.', 'Jane is offered a store card. She fills in the form, very neatly, with the right address.', 'An old lady needs a hand to her car. So does her friend. When you get back it is morning.'],
+      exit: ['Leave by the trolleys. Put yours back. There is a coin in it, and that will count.'],
+      took: [[31.20, 'Dick is on again at six.'], [0, 'You spent $64 and saved $11.'], [14.80, 'That is after the bag.']] },
+    coffee: { title: 'The coffee shop', k: 'the barista', p: 'the coffee shop', l: 'the tip jar',
+      approach: ['Get to the coffee shop before the rush. There is no before the rush. Join the rush.', 'The coffee shop opens at six. Arrive at seven. Dick needed a coffee first.', 'Sit down and look like two people with a screenplay. There are nine others.', 'Go in separately. Meet by the sugar. Look surprised, but do not hug.'],
+      weak: ['Nobody in here ever looks up. You could roll up the floor and take it with you. It has been done.', 'The till is open all day because the drawer sticks. Dick mends the drawer.', 'The weak point is the queue. Anybody with an apron can tell it what to do. Jane has an apron.'],
+      demand: ['Jane says that this is a robbery. The barista asks whether that is to stay or to go.', 'Dick says, “Nobody move.” Nobody was going to. They have been here since nine.', 'Hand over the note. The barista reads it, writes DICK on it, and puts it with the others.'],
+      wrong: ['The barista needs a name for the cup. Dick gives his own, and then spells it.', 'You are given a loyalty card. Nine more of these and one is free.', 'Dick puts five dollars in the tip jar. The tip jar is what you came to steal.', 'Somebody asks if this seat is taken. Dick says no, and gives them the bag as well.'],
+      exit: ['Leave. Come back for the coffee. It has your name on it, near enough.'],
+      took: [[41.15, 'Five of that was Dick’s.'], [12, 'Also two biscuits, and a stamp on the card.'], [3.75, 'That is also what the coffees came to.']] },
+    neighbours: { title: 'The neighbours', k: 'the neighbour', p: 'the house next door', l: 'the good sprinkler',
+      approach: ['Go across the lawn. Not yours. You will know theirs by the grass.', 'Ring the bell. If they are in, borrow some sugar. If they are out, borrow everything.', 'Wait until nine. The sprinklers come on at nine, and you can have a wash first.', 'Use the spare key. It is under the pot. You water their plants, so water their plants.'],
+      weak: ['The neighbour’s car answers to his voice. Dick can do the voice. Dick cannot stop doing the voice.', 'They have not looked over the hedge since your lawn went. They are being kind. Use it.', 'The alarm code is their anniversary. You were there. You gave them the toaster. Leave the toaster.'],
+      demand: ['Jane points the squirt gun through the kitchen window and asks if it is a bad time. They tell you to come in, come in.', 'Dick says that this is a robbery. The neighbour says, “Is that tonight?” and gets out the glasses.', 'Explain that it is nothing personal. Stay for one drink. Explain it again.'],
+      wrong: ['They ask you to dinner on Thursday. You will have to give it all back by Thursday.', 'Dick mends their gate on the way out. It has been bothering him for years.', 'They notice that the sprinkler has gone, and ask you to keep an eye out.', 'Jane washes up.'],
+      exit: ['Go home. It is next door. Try to look as if you have come from further away.'],
+      took: [[0, 'One sprinkler. You are clean, in one sense.'], [20, 'They owed you that anyway.'], [0, 'One casserole. The dish has to go back.']] },
+    bank: { title: 'The bank', k: 'the teller', p: 'the bank', l: 'the money',
+      approach: ['Get to the bank at ten. Oz and Debbie Peterson got there at five to. They have parked across two spaces.', 'Hold the door for the Petersons. They are in masks. So are you. Nobody mentions the barbecue.', 'Queue behind the Petersons. They have a bigger bag, and they have been practising.', 'This is the bank that wants your house. Wipe your feet anyway.'],
+      weak: ['The weak point is the Petersons. Everybody is looking at the Petersons.', 'The pens are on chains. The money is not.', 'The guard is asleep. Dick puts a coat over him.'],
+      demand: ['Jane slides the note under the glass. The teller says the Petersons were first.', 'Dick says, “This is a robbery.” Oz says, “So is this.” There is some discussion about who said it first.', 'Ask for the money. The teller asks which robbery you are with.'],
+      wrong: ['The police come for the Petersons. You say how shocked you are. They thank you for your help.', 'Debbie Peterson recognises Jane’s shoes, and asks where she got them.', 'You are asked to wait outside with the other customers. You do.', 'Dick fills in a feedback card. He gives them five out of five, and his address.'],
+      exit: ['Leave with the crowd. You are the crowd. That is what is so good about a crowd.'],
+      took: [[0, 'The Petersons had it for about a minute.'], [0, 'One pen, with chain.'], [0, 'One free calendar. August is your house.']] },
+    jack: { title: 'Jack McCallister', k: 'Jack', p: 'the lobby', l: 'the form',
+      approach: ['Jack McCallister is sending $400,000,000 to Grand Cayman today. He is doing it in person, because he enjoys it.', 'Frank Bascombe used to keep Jack’s books. Buy him a drink and he will tell you the day, the bank and the number of the form. Buy him two and he will tell you again.', 'Jack has never looked at anybody who works for him. Dick worked for him. Walk straight past.'],
+      weak: ['Swap his transfer form for yours. It is the same form. Only the money goes somewhere else.', 'Leave the squirt gun in the bag. This one is done with paper. Swap his form for yours.'],
+      loses: ['Dick loses the form. This happens in every version of the plan, so it is now part of the plan. Print another one at the bank.', 'Dick has the form. Dick had the form. Go to the counter and print another, and try to look like people who are always printing forms.'],
+      demand: ['Get him to sign for something small. Eleven dollars will do. Jane studied calligraphy at college, and she only needs to see it once.', 'Ask him for a small cheque, and be grateful. Jane needs his signature for about a minute. She got good marks for this.'],
+      wrong: ['Jack finds two mistakes in the form, and corrects them. Let him. He will stand by anything he has corrected.', 'Jack nearly recognises Dick. He cannot think where from. It was the company.', 'Nothing. It worries everybody. Dick asks if you can go back and check.'],
+      exit: ['Take the stairs. Jack has the lift, and for once it is going down.'], took: [] }
   }
 };

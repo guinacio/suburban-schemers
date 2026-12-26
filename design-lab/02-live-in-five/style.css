@@ -6,7 +6,7 @@
 }
 
 :root {
-  --blue: #203b9b; --white: #fff; --red: #db1408;
+  --blue: #1a0fc4; --white: #fff; --red: #db1408;
   --w: 125;                         /* price = width */
   --L: 10.4vw;                      /* left margin: scene numbers, clock, hold */
   --mark: 30svh;
@@ -331,3 +331,14 @@ ins { text-decoration: none; }
   .print .home { padding-top: 40px; } .print .jack { padding: 24px 34px 50px 20px; }
 }
 @media print { .hold { display: none; } }
+
+/* The sound switch is one more bracketed cue: stacked on [ Hold ] in the margin on air (beside it on a phone,
+   which has no margin), and in the slate in print. */
+.cue-sound{display:none}
+.live .cue-sound{display:block;position:fixed;z-index:9;left:calc(1.7vw - 8px);bottom:calc(1.4vw + 48px + env(safe-area-inset-bottom));background:var(--field);color:inherit;border:0;min-height:48px;padding:0 8px;font:inherit;font-size:max(20px,1.6vw);font-variation-settings:"wdth" 62,"wght" 500;white-space:nowrap;cursor:pointer}
+.live .cue-sound[hidden],.slate-sound[hidden]{display:none}
+.live .cue-sound:hover{font-variation-settings:"wdth" 62,"wght" 800}
+.live body:has(.air.on) .cue-sound{background:none}
+.slate-sound{background:none;border:0;padding:0;margin-left:.8em;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
+@media (max-width:600px){.live .cue-sound{left:104px;bottom:0;text-align:left;padding-bottom:env(safe-area-inset-bottom);min-height:52px;font-size:21px}}
+@media print{.cue-sound,.slate-sound{display:none!important}}

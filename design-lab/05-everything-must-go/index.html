@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="css/wide.css">
 <link rel="stylesheet" href="css/scenes.css">
 <link rel="stylesheet" href="css/sold.css">
+<script defer src="../shared/score.js"></script>
+<script defer src="../shared/sound.js" data-cue="sale"></script>
 <script defer src="js/items.js"></script>
 <script defer src="js/noise.js"></script>
 <script defer src="js/heap.js"></script>
@@ -20,8 +22,6 @@
 <script defer src="js/plans.js"></script>
 <script defer src="js/scheme.js"></script>
 <script defer src="js/shop.js"></script>
-<script defer src="../shared/score.js"></script>
-<script defer src="../shared/sound.js" data-cue="sale"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
@@ -35,7 +35,7 @@
   <section class="front spread" id="goods" aria-labelledby="h1">
     <i class="rule r1" aria-hidden="true"></i><i class="rule r2" aria-hidden="true"></i><i class="rule down r3" aria-hidden="true"></i><i class="rule down r4" aria-hidden="true"></i>
     <p class="pc mast">The Harpers</p>
-    <p class="pc since">Household clearance. Proceed before the bank.</p>
+    <p class="pc since">Household, lawn and website. Until further notice, which we have had.</p>
     <nav class="menu" aria-label="Menu"><a class="pc" href="#goods">Goods</a><a class="pc" href="#fittings">Fittings</a><a class="pc" href="#account">Account</a><a class="pc" href="#returns">Returns</a></nav>
     <button class="tag tag-menu" type="button" data-buy="menu">The menu, $14.00</button>
 
@@ -47,7 +47,7 @@
     <article class="it it-tv">
       <figure class="pc pic pic-tv" data-shape="tv"><img src="img/tv.webp" width="784" height="803" alt="A large grey projection television, photographed from below like a monument."><svg class="ghost" viewBox="0 0 1000 1023" aria-hidden="true"><path d="M184 3L240 5L980 163L990 171L992 972L944 980L829 974L321 1003L273 1015L179 1018L43 972L36 954L38 811L3 666L5 577L61 375L105 260L130 43L158 15Z"/></svg><figcaption>television, was here</figcaption></figure>
       <p class="num n-tv" aria-hidden="true" data-split><span class="cur">$</span>249<span class="ct">95</span></p>
-      <div class="pc txt t-tv"><h2>Widescreen television</h2><p>50 inches. Last broadcast: Globodyne collapsed. Set works.</p></div>
+      <div class="pc txt t-tv"><h2>Widescreen television</h2><p>Fifty inches. Last showed Dick, live, losing everything. The picture is still very good.</p></div>
       <button class="tag tag-tv" type="button" data-buy="tv" data-on=".pic-tv">Television, $249.95</button>
       <button class="tag tag-bold" type="button" data-buy="bold" data-on=".n-tv > .g:nth-child(4)">Bold type, $24.00</button>
     </article>
@@ -56,7 +56,7 @@
       <div class="slab redslab"></div>
       <p class="num n-car" aria-hidden="true" data-split><span class="cur">$</span>1</p>
       <figure class="pc pic pic-car" data-shape="car"><img src="img/car.webp" width="990" height="561" alt="A silver executive saloon with nothing on its number plate."><svg class="ghost" viewBox="0 0 1000 566" aria-hidden="true"><path d="M218 2L412 4L568 20L618 46L695 115L739 119L754 149L895 180L945 206L964 240L972 291L990 307L996 325L992 390L968 471L956 477L935 507L911 527L867 537L792 535L770 525L741 495L723 495L552 503L416 503L392 541L374 554L354 560L271 562L248 558L222 539L202 507L190 457L180 448L129 430L121 448L109 461L36 463L26 459L14 424L12 343L2 303L2 271L12 257L14 220L22 190L55 156L89 101L139 42L178 16Z"/></svg><figcaption>saloon, was here</figcaption></figure>
-      <div class="pc txt t-car"><h2>Silver saloon, and the other 47&nbsp;payments</h2><p>From the Globodyne staff lot. Same model as everyone else's. Keys included; ownership to be discussed.</p></div>
+      <div class="pc txt t-car"><h2>Silver saloon, and the other 47&nbsp;payments</h2><p>There were several hundred of these in the Globodyne car park, all the same. We think this one is ours.</p></div>
       <button class="tag tag-car" type="button" data-buy="car" data-on=".pic-car">Saloon, $1.00</button>
       <button class="tag tag-red" type="button" data-buy="red">The colour red, $30.00</button>
     </article>
@@ -64,7 +64,7 @@
     <article class="it it-espresso">
       <figure class="pc pic pic-espresso" data-shape="espresso"><img src="img/espresso.webp" width="476" height="478" alt="A chrome espresso machine with two handles."><svg class="ghost" viewBox="0 0 1000 1004" aria-hidden="true"><path d="M786 4L824 4L971 67L979 80L975 143L992 235L992 807L966 828L966 874L950 887L870 887L853 895L790 933L777 987L748 996L651 992L630 937L206 908L181 908L172 945L155 954L59 954L46 945L42 899L4 878L4 748L13 731L88 689L88 626L55 592L55 538L88 508L88 441L50 412L46 357L59 193L71 172L113 155L113 80L126 71L748 17Z"/></svg><figcaption>espresso machine, was here</figcaption></figure>
       <p class="num n-espresso" aria-hidden="true" data-split>89<span class="ct">95</span></p>
-      <div class="pc txt t-espresso"><h2>Espresso machine</h2><p>Twin outlet. Formerly used before work.</p></div>
+      <div class="pc txt t-espresso"><h2>Espresso machine</h2><p>Makes two at once, for couples now both at home.</p></div>
       <button class="tag tag-espresso" type="button" data-buy="espresso" data-on=".pic-espresso">Espresso machine, $89.95</button>
     </article>
 
@@ -164,13 +164,13 @@
 <main id="plan" class="scene sheet" hidden>
   <section class="spread pick" aria-labelledby="ph">
     <div class="left">
-      <h2 id="ph" class="shout" tabindex="-1">Inventory remaining</h2>
-      <p class="lead">Choose up to three objects for a ridiculous fictional caper.</p>
+      <h2 id="ph" class="shout" tabindex="-1">What do you have left?</h2>
+      <p class="lead">You know our faces now, so you may as well help. Take up to three.</p>
       <ul class="stock" aria-label="Unsold stock"></ul>
       <p class="other"><label for="other">Anything of your own</label><input id="other" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="a ladder"></p>
     </div>
     <div class="right">
-      <h2 class="shout small">Cast the next scene</h2>
+      <h2 class="shout small">Who from?</h2>
       <ul class="marks">
         <li><i class="rule top" aria-hidden="true"></i><button type="button" class="mark" data-mark="kostmart"><b>KostMart</b><span>Open till midnight. Dick used to work here, briefly.</span></button></li>
         <li><i class="rule top" aria-hidden="true"></i><button type="button" class="mark" data-mark="coffee"><b>The coffee shop</b><span>Two doors down. They will want a name for the cup.</span></button></li>
@@ -190,7 +190,7 @@
       <div class="cell wrong"><h3>What goes wrong</h3><p></p></div>
     </div>
     <div class="go">
-      <button type="button" class="act big" data-do>Play the scene</button>
+      <button type="button" class="act big" data-do>Go on, then</button>
       <button type="button" class="act quiet" data-again>Another plan</button>
       <button type="button" class="act quiet" data-else>Somebody else</button>
       <p class="took" role="status" hidden><span class="num" aria-hidden="true"></span><span class="tooktext"></span></p>
@@ -227,18 +227,19 @@
           <p>Unofficial fan page. Not affiliated with or endorsed by the film’s makers or rights holders.</p>
           <p>Set in Anybody and Special Gothic, with a price-gun face drawn for this page.</p>
         </div>
-        <p class="acts"><button type="button" class="act" data-returns>Open the sale again</button><button type="button" class="act quiet" data-else>Try another scene</button></p>
+        <p class="acts"><button type="button" class="act" data-returns>Open the sale again</button><button type="button" class="act quiet" data-else>Rob somebody else</button></p>
       </div>
     </div>
   </section>
 </main>
 
 <div class="till" id="till" role="region" aria-label="The till" tabindex="-1">
-  <p class="say" role="status" aria-live="polite">Household sale. If it has a sticker, it's going.</p>
+  <p class="say" role="status" aria-live="polite">Welcome. Everything with a sticker is for sale. Everything has a sticker.</p>
   <dl class="sums">
     <div class="s-owed"><dt>Still owed<span class="long"> on the house</span></dt><dd data-money="short">11,400.00</dd></div>
     <div class="s-till"><dt>In the till</dt><dd data-money="till">0.00</dd></div>
     <div class="s-days"><dt>Days <span class="long">to eviction</span><span class="short">left</span></dt><dd data-days>9</dd></div>
+    <div class="s-sound" data-sound-slot hidden><dt>Sound</dt><dd><button type="button" data-sound="all" aria-pressed="false" aria-label="Sound"><span data-sound-word>off</span></button></dd></div>
   </dl>
   <button class="act quiet" type="button" data-returns>Returns</button>
   <button class="act" type="button" data-enough>That will do</button>

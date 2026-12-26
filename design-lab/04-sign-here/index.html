@@ -9,6 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e3e4ee'/%3E%3Cpath d='M7 9l12 14M19 9L7 23' stroke='%232e1a5e' stroke-width='3'/%3E%3Cpath d='M22 23h8' stroke='%232e1a5e' stroke-width='2' stroke-dasharray='1.6 1.6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/form.css">
 <script>document.documentElement.className = 'js';</script>
+<script defer src="../shared/score.js"></script>
+<script defer src="../shared/sound.js" data-cue="bank"></script>
 <script defer src="js/glyphs.js"></script>
 <script defer src="js/engine.js"></script>
 <script defer src="js/guilloche.js"></script>
@@ -17,8 +19,6 @@
 <script defer src="js/vignettes.js"></script>
 <script defer src="js/bits.js"></script>
 <script defer src="js/form.js"></script>
-<script defer src="../shared/score.js"></script>
-<script defer src="../shared/sound.js" data-cue="bank"></script>
 </head>
 <body>
 <canvas id="plate" aria-hidden="true"></canvas>
@@ -33,6 +33,7 @@
       <h1 class="sr">Form 51. First National Bank of Elsewhere. Application for transfer of $400,000,000.</h1>
       <p class="f f-serial" aria-label="Serial number 400 0022 3804"><span>No</span> 400 0022 3804</p>
       <p class="f f-form">Form 51 <span>Application for transfer of funds</span></p>
+      <p class="f f-sound" data-sound-slot hidden><span>Sound</span> <button type="button" data-sound="music" aria-pressed="false"><i></i>Music</button> <button type="button" data-sound="effects" aria-pressed="false"><i></i>Effects</button></p>
       <p class="f f-by">Presented by Dick and Jane Harper.</p>
       <p class="f f-comma">At this comma most people would have stopped.</p>
       <p class="f f-zeros">Eight zeros. They have been counted twice. Not by the auditors.</p>
@@ -84,7 +85,7 @@ in one payment, to one person.</span></p>
 
 <!-- ============ 2 ============ -->
 <section class="sec" id="s2" aria-labelledby="h2">
-  <header class="bar"><p>Section 2</p><h2 id="h2">Employer</h2><p class="hint">Nature of business must be stated without reference to the share price.</p></header>
+  <header class="bar"><p>Section 2</p><h2 id="h2">Employer</h2><p class="hint">Do not guess. If you do not know what the company does, ask someone who works there and copy their face.</p></header>
   <div class="grid g2">
     <div class="fld emp"><p class="q"><b>2a</b> Name of employer</p><p class="a mega">Globodyne</p><div class="cut" data-cut="mark" role="img" aria-label="Company mark: one large globe closing over two smaller ones."></div></div>
     <div class="fld nat"><p class="q"><b>2b</b> Nature of business</p><p class="a">Consolidator of media properties</p></div>
@@ -99,7 +100,7 @@ in one payment, to one person.</span></p>
 
 <!-- ============ 3 ============ -->
 <section class="sec" id="s3" aria-labelledby="h3">
-  <header class="bar"><p>Section 3</p><h2 id="h3">Dependants</h2><p class="hint">List all financial dependants. Use additional paper as required. Paper is available at Reception.</p></header>
+  <header class="bar"><p>Section 3</p><h2 id="h3">Dependants</h2><p class="hint">List everyone who depended on the originator. Attach a sheet if you need one. Attach a further sheet.</p></header>
   <table class="ditto">
     <thead><tr><th scope="col"><b>3a</b> Name</th><th scope="col"><b>3b</b> Pension held in</th><th scope="col"><b>3c</b> Told</th></tr></thead>
     <tbody><tr><td>Everyone who had a pension there</td><td>Globodyne stock</td><td>No</td></tr>
@@ -110,7 +111,7 @@ in one payment, to one person.</span></p>
 
 <!-- ============ 4 ============ -->
 <section class="sec" id="s4" aria-labelledby="h4">
-  <header class="bar"><p>Section 4</p><h2 id="h4">Persons presenting this form</h2><p class="hint">Please print both names. The clerk only has one box.</p></header>
+  <header class="bar"><p>Section 4</p><h2 id="h4">Persons presenting this form</h2><p class="hint">Both of you. Speak one at a time.</p></header>
   <div class="grid g4">
     <figure class="fld photo pd"><p class="q"><b>4a</b> Photograph, as he usually appears at work</p><div class="cut portrait-engraving"><img src="img/dick-dealership.webp" width="800" height="800" alt="Jim Carrey as Dick Harper in the car-dealership scene: Cher wig, sequined costume and expressive sideways look."></div></figure>
     <figure class="fld photo pj"><p class="q"><b>4a</b> Photograph, as she usually appears at work</p><div class="cut portrait-engraving"><img src="img/jane-dealership.webp" width="800" height="800" alt="Tea Leoni as Jane Harper in the car-dealership scene: Sonny Bono wig, round sunglasses, drooping moustache and wide-collared shirt."></div></figure>
@@ -130,7 +131,7 @@ in one payment, to one person.</span></p>
 
 <!-- ============ 5 ============ -->
 <section class="sec" id="s5" aria-labelledby="h5">
-  <header class="bar"><p>Section 5</p><h2 id="h5">Assets of the applicants</h2><p class="hint">List present assets, not those you had on the previous return.</p></header>
+  <header class="bar"><p>Section 5</p><h2 id="h5">Assets of the applicants</h2><p class="hint">Everything you own. Take your time. It will not take long.</p></header>
   <div class="g5">
     <figure class="fig house"><div class="cut" data-cut="house" role="img" aria-label="Engraving: a neat two storey suburban house. Where the front lawn was there is bare soil. The neighbours still have theirs."></div><figcaption>Fig. 2. The property, front. The neighbours’ lawns are shown for comparison.</figcaption></figure>
     <table class="ledger">
@@ -214,7 +215,7 @@ in one payment, to one person.</span></p>
   <div class="fan">
     <div class="holes" aria-hidden="true"></div>
     <div class="paper">
-      <header><h2 id="hp">Replacement form, proof copy</h2><p>Four errors remain. Mark each one before the customer reads the copy.</p></header>
+      <header><h2 id="hp">Replacement form, proof copy</h2><p>There are four mistakes in it. Touch what is wrong. Mr McCallister is about to read it, and he has the look of a man about to read something.</p></header>
       <div class="lines">
         <p class="ln"><span>Bank</span><button type="button" data-ok="The bank is correct.">First National Bank of Elsewhere</button></p>
         <p class="ln big"><span>Title of form</span><button type="button" data-bad="fun" data-fix="Application for transfer of funds">Application for transfer of fun</button></p>
@@ -241,7 +242,7 @@ in one payment, to one person.</span></p>
     <div class="fld cheque"><p class="q"><b>9a</b> Specimen of signature, from a small cheque he was asked to sign for no reason</p>
       <div class="chq"><p>Pay <b>Dick Harper</b></p><p>The sum of <b>a small cheque</b></p><div class="cut" data-cut="model" role="img" aria-label="A model of Jack McCallister’s signature: a tall J, a fast low wave, and a long line under all of it."></div></div></div>
     <div class="fld advice"><p class="q"><b>9b</b> Advice from Mrs Harper, who has now been asked about 4e</p>
-      <ul><li>Make your own mark, not a copy of anyone else.</li><li>The certificate is a souvenir, not a valid bank form.</li><li>The resulting engraving will follow your stroke.</li><li>Sign within the marked area.</li></ul></div>
+      <ul><li>Don’t draw it. Write it.</li><li>Lean on the way down. Coming up, barely touch.</li><li>He never finishes his name. He has never had to.</li><li>One breath. If you stop to look, it shows.</li></ul></div>
   </div>
 </section>
 
@@ -249,9 +250,10 @@ in one payment, to one person.</span></p>
   <div class="view">
     <div class="deskbg"></div>
     <div class="pad" id="pad" role="application" aria-label="Signature line. Draw with a mouse, finger or pen. With the keyboard: Space puts the pen down and lifts it, the arrow keys steer, Enter hands the form in, Escape clears. Or let Jane sign." tabindex="0"></div>
-    <p class="nudge" id="nudge">Put your mark on this souvenir.</p>
+    <p class="nudge" id="nudge">Sign his name on the line.</p>
     <div class="slip" id="slip"><p class="q">Clerk’s remarks</p><p class="pen remark" id="remark"></p></div>
     <div class="tools" id="tools">
+      <button type="button" class="tools-sound" data-sound="all" aria-pressed="false" hidden>Sound <span data-sound-word>off</span></button>
       <button type="button" id="bopen">Open the pad</button>
       <button type="button" id="bjane">Let Jane sign</button>
       <button type="button" id="bclear" disabled>Clear and try again</button>
@@ -259,6 +261,7 @@ in one payment, to one person.</span></p>
       <button type="button" id="bleave">Leave the pad</button>
     </div>
     <div class="tools done" id="done" hidden>
+      <button type="button" class="tools-sound" data-sound="all" aria-pressed="false" hidden>Sound <span data-sound-word>off</span></button>
       <button type="button" id="bprint">Print the certificate</button>
       <button type="button" id="bagain">Sign another</button>
     </div>

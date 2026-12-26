@@ -12,11 +12,11 @@
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'live';
 </script>
 <link rel="stylesheet" href="style.css">
+<script defer src="../shared/score.js"></script>
+<script defer src="../shared/sound.js" data-cue="broadcast"></script>
 <script defer src="press.js"></script>
 <script defer src="roller.js"></script>
 <script defer src="show.js"></script>
-<script defer src="../shared/score.js"></script>
-<script defer src="../shared/sound.js" data-cue="broadcast"></script>
 </head>
 <body data-theme="blue">
 
@@ -30,14 +30,15 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
   <i class="mark l" aria-hidden="true"></i><i class="mark r" aria-hidden="true"></i>
   <p class="quote" aria-hidden="true">Globodyne</p>
   <button class="hold" type="button" aria-pressed="false">[ <span>Hold</span> ]</button>
+<button class="cue-sound" type="button" data-sound="all" aria-pressed="false" hidden>[ Sound <span data-sound-word>off</span> ]</button>
 </div>
 
 <main>
 
 <header class="slate">
   <p>Live in Five</p>
-  <p>Globodyne / morning desk / script marked up during transmission.</p>
-  <p>Fun with Dick and Jane, 2005. Unofficial.</p>
+  <p>Globodyne, morning segment. As broadcast, with Legal’s changes.</p>
+  <p>Fun with Dick and Jane, 2005. Unofficial. <button class="slate-sound" type="button" data-sound="all" aria-pressed="false" hidden>[ Sound <span data-sound-word>off</span> ]</button></p>
 </header>
 
 <!-- ACT ONE: the roll -->
@@ -64,7 +65,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
 </section>
 
 <section class="roll">
-  <p class="slug"><b>2</b> Approved company description</p>
+  <p class="slug"><b>2</b> What we do</p>
   <p class="say">
     <span class="ln">What</span>
     <span class="ln">we do is</span>
@@ -95,7 +96,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
 </section>
 
 <section class="roll">
-  <p class="slug"><b>3</b> Personal note (cleared)</p>
+  <p class="slug"><b>3</b> Home life</p>
   <p class="say">
     <span class="ln">My wife</span>
     <span class="ln"><span class="r">Jane</span> <span class="r">has</span></span>
@@ -107,7 +108,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
 </section>
 
 <section class="roll">
-  <p class="slug"><b>4</b> Quarterly outlook</p>
+  <p class="slug"><b>4</b> Strength</p>
   <p class="say">
     <span class="ln"><span class="r">Globo&shy;<b class="hy">-</b></span><span class="r">dyne</span></span>
     <span class="ln" data-edit="a b" data-hold="4300" data-p="123.50"><span class="r">has</span> <span class="r"><del data-out="a">never</del><small class="stamp" data-in="a">Legal <time>11:01</time> <s>never</s></small></span></span>
@@ -118,7 +119,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
 </section>
 
 <section class="roll">
-  <p class="slug"><b>5</b> Statement on Mr. McCallister</p>
+  <p class="slug"><b>5</b> Our chief executive</p>
   <p class="say">
     <span class="ln">I have</span>
     <span class="ln" data-edit="a b" data-gap="1000" data-hold="3500" data-p="119.00"><del data-out="a">every</del> <ins data-in="a" data-out="b">met</ins> <ins data-in="b">heard of</ins></span>
@@ -139,7 +140,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
 </section>
 
 <section class="roll">
-  <p class="slug"><b>7</b> Disclosure</p>
+  <p class="slug"><b>7</b> Openness</p>
   <p class="say">
     <span class="ln">We have</span>
     <span class="ln">nothing<ins data-in="a">.</ins></span>
