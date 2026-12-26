@@ -1,5 +1,5 @@
 // Night Shift. The page is a tape: native scroll is the timeline, everything on the desk is a function of it.
-// Built with: esbuild src/main.js --bundle --minify --format=iife --define:DEV=false --outfile=night.js
+// Built with: esbuild src/main.js --bundle --minify --format=iife --target=es2020 --define:DEV=false --outfile=night.js
 import { Color } from 'three';
 import { Stage } from './stage.js';
 import { clamp, mix, outBack, paintSigns, smooth, span } from './kit.js';
@@ -66,7 +66,7 @@ const swingAt = (i) => DAWN + .25 + RANK[i] * .24, SW = 1.15;
 let couple = []; // when Dick or Jane is on camera i
 const hot = (i, t) => couple[i].some(([a, b]) => t >= a && t < b);
 // One large monitor needs an editor: [from, camera] for the phone, which cannot show nine at once
-const EDIT = [[0, 1], [5.6, 5], [8, 2], [11, 1], [16, 2], [20, 5], [36, 3], [43.4, 5], [46.2, 4], [57.5, 7], [64.6, 4], [69, 8], [74.1, 2], [77.4, 9], [84, 8], [86.6, 5], [93.6, 2], [97, 1], [100, 3], [101.8, 6], [116.2, 4]];
+const EDIT = [[0, 1], [5.6, 2], [11, 1], [14.8, 5], [17.4, 2], [20, 5], [36, 3], [43.4, 5], [46.2, 4], [57.5, 7], [64.6, 4], [69, 8], [74.1, 2], [77.4, 9], [84, 8], [86.6, 5], [93.6, 2], [97, 6], [105.4, 1], [110, 3], [111.2, 6], [116.2, 4]];
 const follow = (t) => EDIT.reduce((c, [a, b]) => t >= a ? b - 1 : c, 0);
 const camTime = (i, T, fast) => { if (!S.play && Math.abs(S.goal - S.T) < .004) return T; const f = fast ? 24 : hot(i, T) ? 15 : FPS; return (Math.floor(T * f + OFF[i]) - OFF[i]) / f; };
 
