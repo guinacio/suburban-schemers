@@ -4,21 +4,21 @@ window.EMG = {};
 EMG.items = {
   /* household goods */
   tv:       { name: 'Television', the: 'the television', price: 249.95, said: 'The television is yours. If Dick comes on, please turn it off.', b: 'Television, 1. I have seen what was on it.' },
-  car:      { name: 'Saloon', the: 'the saloon', price: 1.00, said: 'The saloon is yours. So are the 47 payments. Drive off before they notice.', b: 'Saloon, 1. I had it valued. You should have.' },
+  car:      { name: 'Saloon', the: 'the saloon', price: 1.00, said: 'The saloon is yours. So are the 47 payments. Please note the outstanding payments.', b: 'Saloon, 1. I had it valued. You should have.' },
   espresso: { name: 'Espresso machine', the: 'the espresso machine', price: 89.95, said: 'Sold. Jane has asked for a minute alone with it.', b: 'Espresso machine, 1. I cleaned it for six years. It knows me.' },
   collar:   { name: 'Dog collar', the: 'the dog collar', price: 12.50, said: 'Sold. The dog would like to shake your hand.', b: 'Dog collar, 1. The dog is coming too.' },
   wig:      { name: 'Wig, moustache', the: 'the wig and the moustache', price: 18.00, said: 'Sold, as a couple. We hope they are happy.', b: 'Wig, 1. Moustache, 1. I did not ask.' },
   /* fixtures and fittings */
   e:        { name: 'Letter E', the: 'the letter E', price: 1.99, said: 'There goes the letter E. We never knew how much we leaned on it.', b: 'Letter E, all.' },
   head:     { name: 'The headline', the: 'the headline', price: 39.95, said: 'The headline is sold. It was only telling you what you already knew.', b: 'Headline, 1. It was not news.' },
-  menu:     { name: 'The menu', the: 'the menu', price: 14.00, said: 'The menu is sold. If you get lost, ask. We are also lost.', b: 'Menu, 1. I am opening a place.' },
-  red:      { name: 'The colour red', the: 'the colour red', price: 30.00, said: 'Red is sold. This is now a calm sale.', b: 'Red, all of it. For my own stickers.' },
+  menu:     { name: 'The menu', the: 'the menu', price: 14.00, said: 'Menu sold. Please refer to the floor staff. There are no floor staff.', b: 'Menu, 1. I am opening a place.' },
+  red:      { name: 'The colour red', the: 'the colour red', price: 30.00, said: 'Red is sold. All clearance notices are now black.', b: 'Red, all of it. For my own stickers.' },
   bold:     { name: 'Bold type', the: 'the bold type', price: 24.00, said: 'Bold is sold. We will try to speak up.', b: 'Bold type. You were not using it well.' },
   pics:     { name: 'The pictures', the: 'the pictures', price: 45.00, said: 'The pictures are sold. The goods are as you remember them.', b: 'Pictures, 7. For the insurance.' },
   margin:   { name: 'The right margin', the: 'the right margin', price: 6.50, said: 'The right margin is sold. Nobody here has any room left.', b: 'Right margin, 1. I always keep a margin.' },
   cursor:   { name: 'The cursor', the: 'the cursor', price: 9.99, said: 'The cursor is sold. Please use the counter pen. The chain is not personal.', saidTouch: 'The cursor is sold. You were not using it either.', b: 'Cursor, 1. I know where everything is.' },
-  grid:     { name: 'The grid', the: 'the grid', price: 75.00, said: 'The grid is sold. It was holding everything up. One of us should have said.', b: 'Grid, 1.' },
-  caps:     { name: 'Capital letters', the: 'the capital letters', price: 26.00, said: 'The capitals are sold. Dick and Jane are now common nouns.', b: 'Capital letters, 26. For my sign.' },
+  grid:     { name: 'The grid', the: 'the grid', price: 75.00, said: 'Grid sold. Please stand clear of the display.', b: 'Grid, 1.' },
+  caps:     { name: 'Capital letters', the: 'the capital letters', price: 26.00, said: 'Capital letters sold. Names will be printed in lower case.', b: 'Capital letters, 26. For my sign.' },
   space:    { name: 'Gaps between words', the: 'the gaps between words', price: 7.50, said: 'The gaps are sold. We were always going to run out of room.', b: 'Gaps between words, all. I like a short meeting.' },
   paper:    { name: 'The background', the: 'the background', price: 19.00, said: 'The background is sold. So that is what was behind it.', b: 'Background, 1. White goes with everything.' },
   cents:    { name: 'The cents', the: 'the cents', price: 0.99, said: 'The cents are sold. From here we round down. We have had practice.', b: 'The cents, all of them. They add up.' },
@@ -32,7 +32,7 @@ EMG.items = {
 /* Blanca takes the first of these that is still there. */
 EMG.blancaWants = ['espresso', 'margin', 'cents', 'caps', 'tv', 'menu', 'red', 'bold', 'paper', 'rules', 'footer', 'collar'];
 EMG.owed = { house: 11400, blanca: 3150 };
-EMG.welcome = 'Welcome. Everything with a sticker is for sale. Everything has a sticker.';
+EMG.welcome = 'Household sale. If it has a sticker, it\'s going.';
 EMG.gunLines = [
   'The squirt gun is not for sale. We may need it.',
   'It belongs to our son. It is still not for sale.',

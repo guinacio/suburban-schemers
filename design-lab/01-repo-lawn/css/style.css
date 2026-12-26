@@ -271,3 +271,5 @@ html:not(.js) .stage>*,html:not(.js) .stage>*>*{position:relative;inset:auto;cli
   .zero{left:52vw;top:67%;width:42vw;height:27%}
   .stones li{font-size:2.8vw}
 }
+
+.collection-photo{max-width:33em;background:#f1eade;padding:12px 12px 9px;color:#252620;margin:30px 0 26px;transform:rotate(-1.25deg);box-shadow:5px 8px 13px #0003}.collection-photo img{display:block;width:100%;height:auto}.collection-photo figcaption{font:400 13px/1.45 'Courier Prime',monospace;margin-top:7px}.collection-photo figcaption span{color:#555}

@@ -182,3 +182,5 @@ html:not(.live) .line, .solo-log .line, .log.sheet .line { font-weight: 700; }
 cite { font-style: normal; font-weight: 700; }
 @media (max-width: 900px) { .out { grid-template-columns: minmax(0, 1fr); } .card { max-width: 420px; } .top h2 { font-size: 20.5vw; white-space: normal; } .out footer { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .play { display: none; } .join .mon .tag { transition: none; } }
+
+.evidence-print{max-width:520px;background:#eeece1;border:1px solid #55564d;padding:10px;margin:24px 0;box-shadow:3px 5px 0 #55564d55;transform:rotate(-.8deg)}.evidence-print img{display:block;width:100%;height:auto;filter:saturate(.75)}.evidence-print figcaption{font:13px/1.4 var(--type);margin-top:8px}.evidence-print figcaption span{display:block;color:#57584d}
