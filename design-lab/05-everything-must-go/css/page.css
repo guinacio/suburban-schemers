@@ -8,7 +8,7 @@
 @font-face{font-family:"Circular Gun No E";src:url(../fonts/circular-gun-no-e.woff2) format("woff2");font-display:block}
 
 :root{
-  --sheet:#ECEFF0; --ink:#0B0C0D; --red:#FF3F1F; --keyline:transparent;
+  --sheet:#F5F0E4; --ink:#0B0C0D; --red:#FF3F1F; --keyline:transparent;
   --wt-num:900; --wd-num:50%; --wd-story:60%; --wt-name:800; --wt-strong:700; --wt-say:750;
   --rim:var(--sheet); --halo:clamp(4px,.62vw,11px); --line:2px;
   --ml:1.7vw; --mr:4.5vw; --till:68px;

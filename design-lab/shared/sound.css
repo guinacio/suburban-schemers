@@ -1,0 +1,25 @@
+/* Scoped sound drawer. Colors echo the five print/TV concepts. */
+.harper-audio{--ha-bg:#fff2d6;--ha-fg:#30271d;--ha-accent:#d37d21;position:fixed;z-index:2147482000;top:8px;right:max(8px,env(safe-area-inset-right));font:600 12px/1.4 system-ui,sans-serif!important;color:var(--ha-fg)!important;letter-spacing:normal!important;text-transform:none!important;pointer-events:none;isolation:isolate;max-width:calc(100vw - 16px)}
+.harper-audio[data-theme=lawn]{--ha-bg:#f8eab5;--ha-fg:#24441a;--ha-accent:#7b9d37}
+.harper-audio[data-theme=broadcast]{--ha-bg:#f6f4ea;--ha-fg:#182876;--ha-accent:#e33a24}
+.harper-audio[data-theme=security]{--ha-bg:#dfd8c7;--ha-fg:#242721;--ha-accent:#a46f21}
+.harper-audio[data-theme=bank]{--ha-bg:#e8e3f0;--ha-fg:#2e1a5e;--ha-accent:#397a71}
+.harper-audio[data-theme=sale]{--ha-bg:#fff0d0;--ha-fg:#28201d;--ha-accent:#c22a00}
+.harper-audio button{appearance:none!important;display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--ha-fg)!important;background:var(--ha-bg)!important;border:1px solid currentColor!important;border-radius:4px!important;font:inherit!important;letter-spacing:normal!important;text-transform:none!important;min-height:34px;padding:5px 9px!important;cursor:pointer!important;pointer-events:auto;touch-action:manipulation}
+.harper-audio .ha-trigger{margin-left:auto;display:flex;box-shadow:0 2px 4px #0002}
+.harper-audio.ha-on .ha-trigger{border-color:var(--ha-accent)!important;box-shadow:inset 0 -3px var(--ha-accent)}
+.harper-audio .ha-panel{width:min(265px,calc(100vw - 16px));background:var(--ha-bg);color:var(--ha-fg);padding:13px;display:grid;gap:11px;border:1px solid currentColor;border-radius:4px;box-shadow:0 6px 22px #0004;margin-top:5px;pointer-events:auto}
+.harper-audio .ha-panel[hidden]{display:none!important}
+.harper-audio strong{font:700 13px/1.3 system-ui,sans-serif!important}
+.harper-audio small{font:400 11px/1.3 system-ui,sans-serif!important;opacity:.85}
+.harper-audio label{display:grid!important;grid-template-columns:18px 54px 1fr;align-items:center;gap:6px;margin:0;color:inherit!important;font:inherit!important;cursor:pointer}
+.harper-audio input{appearance:auto!important;accent-color:var(--ha-accent);max-width:100%;width:100%;margin:0!important;cursor:pointer!important;pointer-events:auto}
+.harper-audio :focus-visible{outline:2px solid var(--ha-accent)!important;outline-offset:2px}
+.harper-audio .ha-mute{width:100%}
+@media(max-width:600px){.harper-audio{top:6px;right:6px}.harper-audio button{min-height:36px}}
+@media print{.harper-audio{display:none!important}}
+
+/* Leave the clearance menu and its sale sticker unobscured at the top. */
+body:has(>.harper-audio[data-theme=sale]){padding-top:40px}
+@media(min-width:1100px){.harper-audio[data-theme=bank]{left:8px;right:auto}.harper-audio[data-theme=bank] .ha-trigger{margin-left:0}}
+@media(max-width:600px){.harper-audio[data-theme=security]{top:2px;left:42%;right:auto;transform:translateX(-50%)}.harper-audio[data-theme=security] .ha-panel{position:absolute;left:50%;transform:translateX(-50%);top:100%}}

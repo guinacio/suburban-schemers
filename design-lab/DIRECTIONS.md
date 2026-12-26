@@ -54,11 +54,17 @@ First screen: nine live feeds of one small 3D town at night, a tape deck, and an
 Signature moment: wind the tape and all nine cameras scrub together, with two figures running out of one monitor and into the next, changing disguise on the way. At the end of the tape the nine screens line up into a single picture for one shot.
 
 ### 04 Sign Here
-**The page is Jack McCallister's $400,000,000 transfer form, and you have to forge his signature to reach the end.**
+**The page is Jack McCallister's $400,000,000 transfer form, and you invent your own fictional flourish to reach the end.**
 First screen: security paper at an alarming scale: guilloche, a colossal engraved figure, a line for a signature.
 Signature moment: you draw the signature, and your own stroke becomes the engraving: the whole certificate redraws its guilloche from your line, the beneficiary changes, and Jack's balance runs down to $2,238.04. No two visitors get the same certificate.
 
 ### 05 Everything Must Go
 **The Harpers are broke, so the page sells itself: every part of the interface has a price sticker, and whatever you buy is gone.**
 First screen: a loud, beautiful retail circular in which the headline, the menu, the colour red, the letter E and the bottom margin all carry stickers.
-Signature moment: someone buys the grid, and the entire circular lets go of the page and falls in a heap. What you did not sell is what you rob a bank with: the scheme generator works from your unsold stock.
+Signature moment: someone buys the grid, and the entire circular lets go of the page and falls in a heap. What you did not sell becomes the prop kit for a fictional comedy scene; the scene generator works from your unsold stock.
+
+## Audio and second-pass color
+
+The original local score, **The Payment Is Due**, is a 16-bar, 112 BPM procedural stereo cue made from synthesized bass, clavinet, organ, vibraphone and drums. No film soundtrack, recording or sampled melody is used; scene foley is also synthesized in Web Audio. Each concept uses the same compact Sound drawer with independent music and effects levels, track toggles and a master mute. Music and effects default to on for new visitors; browsers that restrict autoplay start sound on the first trusted pointer or keyboard interaction. Explicit choices and volume levels are stored locally, audio pauses in hidden tabs, and the pages remain usable if audio is unavailable.
+
+Warm cream print stock, golden suburban accents, a deeper broadcast blue and security-log paper color complement the existing concepts without replacing their typography, interactive layouts or the dealership portrait engravings.

@@ -5,7 +5,7 @@
 @font-face{font-family:"Courier Prime";src:url(../fonts/courier-prime-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 
 :root{
-  --turf:#24441a; --soil:#2a1b12; --chalk:#f3f1e6; --pink:#ff2f87; --night:#06100e; --ink:#1c1d18; --plastic:#efeee6;
+  --turf:#24441a; --soil:#2a1b12; --chalk:#f8f1dc; --pink:#ff2f87; --night:#06100e; --ink:#1c1d18; --plastic:#efeee6;
   --edge:clamp(20px,4.2vw,84px);
   --sign:"National Park","Trebuchet MS",sans-serif;
   --full:100vh;

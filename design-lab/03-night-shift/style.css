@@ -6,7 +6,7 @@
 @font-face { font-family: "Waiting for the Sunrise"; src: url(fonts/waiting-for-the-sunrise-latin-400-normal.woff2) format("woff2"); font-display: swap; }
 
 :root {
-  --putty: #c8c3b2; --putty-2: #b9b3a0; --putty-3: #8d8773; --ink: #1b1b18; --paper: #eff1ea; --rule: #c3cfc6; --rule-2: #8fa79a; --pen: #2b3f8c; --rec: #d3261b; --tube: #0d0f0f;
+  --putty: #c8c3b2; --putty-2: #b9b3a0; --putty-3: #8d8773; --ink: #1b1b18; --paper: #f4efdf; --rule: #c3cfc6; --rule-2: #8fa79a; --pen: #2b3f8c; --rec: #d3261b; --tube: #0d0f0f;
   --pixel: "Departure Mono", ui-monospace, monospace; --type: "Courier Prime", "Courier New", monospace; --plate: "B612", "Helvetica Neue", Arial, sans-serif; --hand: "Waiting for the Sunrise", "Segoe Print", cursive;
   --row: 22px; --pps: 80;
 }

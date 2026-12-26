@@ -6,7 +6,7 @@
 }
 
 :root {
-  --blue: #1a0fc4; --white: #fff; --red: #db1408;
+  --blue: #203b9b; --white: #fff; --red: #db1408;
   --w: 125;                         /* price = width */
   --L: 10.4vw;                      /* left margin: scene numbers, clock, hold */
   --mark: 30svh;
