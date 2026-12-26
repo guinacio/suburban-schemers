@@ -1,0 +1,116 @@
+/* The front spread again, for a window that is wide and not tall: a second composition, not the first one shrunk.
+   --h is the paper between the top edge and the till. Everything that must touch the floor is measured from it.
+   (Its lower limit is in vw, not cqw: .front is its own container, so cqw would mean two different things.) */
+@media (min-width:821px) and (min-height:480px) and (min-aspect-ratio:17/10){
+  .front{--h:max(calc(100vh - var(--till)),34.7vw,430px);--h:max(calc(100svh - var(--till)),34.7vw,430px);aspect-ratio:auto;height:var(--h)}
+  .front .tag{font-size:clamp(12.5px,1.09cqw,22px)}
+  .front .txt p{text-wrap:pretty}
+}
+
+/* ---------- 17:10 to 15:8. The lots stay along the floor; the goods above give up height, and the saloon takes the width.
+   --k is 1cqw when the upper band is as tall as in the first composition ---------- */
+@media (min-width:1181px) and (min-aspect-ratio:17/10) and (max-aspect-ratio:18749/10000){
+  .front{--k:calc((var(--h) - 30.4cqw)/29.8);--y:calc(var(--h) - 13.8cqw)}
+  .pic-tv{left:calc(var(--k)*-3.4);top:calc(15.4cqw - var(--k)*1.8);width:calc(var(--k)*31.6)}
+  .n-tv{left:calc(var(--k)*24);top:16.6cqw;font-size:calc(var(--k)*32.8)}
+  .t-tv{left:calc(var(--k)*30.4);top:calc(17.1cqw + var(--k)*22.7);width:calc(var(--k)*31.5)}
+  .redslab{left:calc(var(--k)*63);width:calc(100cqw - var(--k)*63);height:calc(var(--h) - 16.4cqw)}
+  .n-car{left:auto;right:1.6cqw;top:15.2cqw;font-size:min(50cqw,calc((var(--h) - 18cqw)*1.4))}
+  .pic-car{left:auto;right:.6cqw;top:auto;bottom:.3cqw;width:min(42.6cqw,calc((var(--h) - 16.4cqw)*1.1))}
+  .t-car{left:calc(var(--k)*66);top:calc(17cqw + var(--k)*6.4);width:calc(77cqw - var(--k)*66)}
+  .r2{top:var(--y);width:60cqw}
+  .r3,.r4{top:var(--y);height:13.8cqw}
+  .r3{left:15cqw}.r4{left:30cqw}
+  .pic-espresso{top:calc(var(--y) + .6cqw);width:7.8cqw}
+  .n-espresso{left:7.5cqw;top:calc(var(--y) + .8cqw);font-size:7cqw}
+  .pic-gun{left:15.6cqw;top:calc(var(--y) + .4cqw);width:8.4cqw}
+  .arrow{left:31.7cqw;top:calc(var(--y) + .9cqw);width:4.7cqw}
+  .gridslab{left:45cqw;top:var(--y);width:15cqw;height:13.8cqw}
+  .n-grid{left:45.5cqw;top:calc(var(--y) + .8cqw);font-size:10.2cqw}
+  .t-espresso,.t-gun,.t-cursor,.t-grid{top:auto;bottom:.5cqw;width:13.8cqw}
+  .front .t-espresso h2,.front .t-gun h2,.front .t-cursor h2,.front .t-grid h2{font-stretch:108%}
+  .t-gun{left:15.8cqw}.t-cursor{left:30.9cqw}.t-grid{left:46cqw}
+  .tag-tv{left:calc(var(--k)*6.4);top:calc(15.4cqw + var(--k)*20.4)}
+  .tag-bold{left:calc(var(--k)*46.2);top:calc(16.4cqw + var(--k)*17)}
+  .tag-car{left:80.6cqw;top:auto;bottom:1.6cqw}
+  .tag-espresso{left:6.2cqw;top:calc(var(--y) + 5cqw)}
+  .tag-gun{left:21.6cqw;top:calc(var(--y) + .7cqw)}
+  .tag-pics{left:16.4cqw;top:calc(var(--y) + 4.5cqw)}
+  .tag-cursor{left:36.4cqw;top:calc(var(--y) + 3.4cqw)}
+  .tag-grid{left:48cqw;top:calc(var(--y) + 5cqw)}
+  .tag-margin{top:calc(var(--h)*.56)}
+}
+
+/* ---------- 15:8 and wider, and the small wide windows. The four lots stand in a column down the right, from the rule to the floor,
+   and the headline, the television and the saloon share the rest.
+   --r is 1cqw in the window this was drawn in (1366 x 650); --m follows it at a quarter of the speed;
+   --c is where the column starts; --y2 to --y4 are its rules ---------- */
+@media (min-width:821px) and (min-height:480px) and (min-aspect-ratio:15/8),
+  (min-width:821px) and (max-width:1180px) and (min-height:480px) and (min-aspect-ratio:17/10){
+  .front{--r:calc((var(--h) - 13.6cqw)/31.8);--m:min(1.03cqw,calc(.734cqw + .266*var(--r)));--q:min(var(--r),var(--m));
+    --w:calc((var(--h) - 3.15cqw)/4);--c:calc(var(--m)*78);--tv:min(31.5cqw,calc(var(--r)*28));--t:calc(4.05cqw + var(--m)*8.7);
+    --y2:calc(3.15cqw + var(--w)*1.1);--y3:calc(3.15cqw + var(--w)*2.2);--y4:calc(3.15cqw + var(--w)*3.04);--tl:max(calc(var(--m)*23.6),calc(var(--tv) - 4cqw))}
+  .front .txt p{font-size:clamp(13px,1.02cqw,24px)}
+  .head{font-size:calc(var(--m)*12.66)}
+  .instead{top:8cqw}
+  .redslab{left:calc(var(--m)*47.6);top:calc(var(--t) + .8cqw);width:calc(var(--m)*30.4);height:calc(var(--h) - var(--t) - .8cqw)}
+  .pic-tv{left:-5.2cqw;top:auto;bottom:.7cqw;width:var(--tv)}
+  .n-tv{left:calc(var(--m)*16.4);top:calc(var(--t) + 1.4cqw);font-size:calc(var(--m)*25.2)}
+  .t-tv{left:var(--tl);top:calc(var(--t) + 3cqw + var(--m)*17.4);width:min(calc(var(--m)*26),calc(var(--m)*80 - var(--q)*34.6 - var(--tl) - .3cqw))}
+  .front .t-tv h2{font-size:clamp(17px,min(1.62cqw,calc(var(--r)*1.62)),36px)}
+  .front .t-tv p{font-size:clamp(13px,1.09cqw,26px)}
+  .n-car{left:calc(var(--m)*76.4 - var(--q)*13.5);top:var(--t);font-size:calc(var(--q)*40)}
+  .pic-car{left:calc(var(--m)*80 - var(--q)*34.6);top:auto;bottom:.2cqw;width:calc(var(--q)*34.6)}
+  /* the small print steps in round the dollar sign, then runs out under it */
+  .t-car{left:calc(var(--m)*53.2);top:calc(var(--t) + 1.4cqw);width:calc(var(--m)*76.4 - var(--q)*7.9 - var(--m)*53.2)}
+  .t-car::before{content:"";float:right;width:calc(var(--q)*5.7);height:calc(var(--q)*6.6)}
+  .front .t-car h2{font-stretch:102%;font-size:clamp(14.5px,min(1.15cqw,calc(var(--q)*1.25)),26px)}
+  .front .t-car p{font-size:clamp(13px,min(1.02cqw,calc(var(--q)*1.1)),24px)}
+  .r3{left:var(--c);top:3.15cqw;height:calc(var(--h) - 3.15cqw)}
+  .r2,.r4{left:var(--c);width:calc(100cqw - var(--c));height:var(--line)}
+  .r2{top:var(--y2)}
+  .r4{top:var(--y3)}
+  .t-espresso,.t-gun,.t-cursor,.t-grid{left:calc(var(--c) + 1.1cqw);width:calc(98.9cqw - var(--c));top:auto}
+  .t-espresso{bottom:calc(var(--h) - var(--y2) + .55cqw)}
+  .t-gun{bottom:calc(var(--h) - var(--y3) + .55cqw)}
+  .t-cursor{bottom:calc(var(--h) - var(--y4) + .7cqw)}
+  .t-grid{bottom:.7cqw;left:calc(var(--c) + 3cqw);width:calc(97.2cqw - var(--c))}
+  .pic-espresso{left:calc(var(--c) + .9cqw);top:3.6cqw;width:calc(var(--w)*.62)}
+  .n-espresso{left:calc(var(--c) + 1.3cqw + var(--w)*.62);top:4cqw;font-size:calc(var(--w)*.62)}
+  .pic-gun{left:calc(var(--c) + .9cqw);top:calc(var(--y2) + .5cqw);width:calc(var(--w)*.64)}
+  .arrow{left:calc(var(--c) + 4.6cqw);top:calc(var(--y3) + .55cqw);width:calc(var(--w)*.265)}
+  .gridslab{left:var(--c);top:var(--y4);width:calc(100cqw - var(--c));height:calc(var(--h) - var(--y4))}
+  .n-grid{left:calc(var(--c) + 2.8cqw);top:calc(var(--y4) + .8cqw);font-size:calc((var(--h) - var(--y4) - 5.1cqw)*1.42)}
+  .tag-e{top:calc(.7cqw + var(--m)*8.7)}
+  .tag-head{left:calc(var(--m)*68.4);top:4.6cqw}
+  .tag-tv{left:3.2cqw;top:auto;bottom:4.8cqw}
+  .tag-bold{left:calc(var(--m)*32.4);top:calc(var(--t) + var(--m)*14.4)}
+  .tag-car{left:calc(var(--m)*62.6);top:auto;bottom:1.4cqw}
+  .tag-red{left:calc(var(--c) + .9cqw - 7.6em);top:calc(var(--y3) + .3cqw)}
+  .tag-espresso{left:auto;right:.1cqw;top:calc(3.15cqw + var(--w)*.3)}
+  .tag-gun{left:auto;right:.3cqw;top:calc(var(--y2) + .3cqw)}
+  .tag-pics{left:calc(var(--c) + var(--w)*.46);top:calc(var(--y2) + min(calc(var(--w)*.31),calc(var(--w)*1.1 - 8.6cqw)))}
+  .tag-cursor{left:auto;right:1.4cqw;top:calc(var(--y3) + .9cqw)}
+  .tag-grid{left:auto;right:.5cqw;top:calc(var(--y4) + 1.5cqw)}
+  .tag-margin{top:calc(var(--h)*.52)}
+}
+
+/* the same column in a small window: the print cannot shrink with the paper, so the column widens and the pictures give way */
+@media (min-width:821px) and (max-width:1180px) and (min-height:480px) and (min-aspect-ratio:17/10){
+  .front{--q:min(calc(var(--r)*.95),var(--m));--c:calc(var(--m)*77);--y2:calc(3.15cqw + var(--w)*1.06);--y3:calc(3.15cqw + var(--w)*2.06)}
+  .head{font-size:calc(var(--m)*12.5)}
+  .redslab{width:calc(var(--m)*29.4)}
+  .n-car{left:calc(var(--m)*75.6 - var(--q)*13.5)}
+  .t-car{width:calc(var(--m)*75.6 - var(--q)*7.9 - var(--m)*53.2)}
+  .front .t-car h2{font-size:13.5px;font-stretch:76%}
+  .front .t-espresso h2,.front .t-gun h2,.front .t-cursor h2,.front .t-grid h2{font-size:14px;font-stretch:104%}
+  .pic-espresso{top:3.7cqw;width:calc(var(--w)*.46)}
+  .n-espresso{left:calc(var(--c) + 1.2cqw + var(--w)*.46);top:4.3cqw;font-size:calc(var(--w)*.46)}
+  .tag-espresso{top:calc(3.15cqw + var(--w)*.2)}
+  .pic-gun{width:calc(var(--w)*.5)}
+  .tag-pics{left:calc(var(--c) + .5cqw);top:calc(var(--y2) + var(--w)*.19)}
+  .arrow{width:calc(var(--w)*.24)}
+  .t-grid{left:calc(var(--c) + 3cqw);width:calc(97cqw - var(--c))}
+  .n-grid{top:calc(var(--y4) + .7cqw);font-size:calc(var(--w)*.5)}
+  .tag-grid{top:calc(var(--y4) + .7cqw)}
+}

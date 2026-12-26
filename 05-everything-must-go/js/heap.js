@@ -239,7 +239,7 @@
       if (matchMedia('(prefers-reduced-motion:reduce)').matches) { for (let i = 0; i < 480; i++) step(); draw(); }
     },
     nudge() { for (const b of bodies) { b.vy -= 200 + 500 * Math.random(); b.w += (Math.random() - .5) * 4; } wake(); },
-    resize() { if (!live) return; wide = document.documentElement.clientWidth; this.refit(); },
+    resize(y) { if (!live) return; wide = document.documentElement.clientWidth; if (floor < innerHeight + 2000) floor = y; this.refit(); }, // a floor that has been taken away stays away
     setFloor(y) { floor = y; apart = new Set(); wake(); },
     stop(back) {
       if (!live) return; live = false; cancelAnimationFrame(raf); raf = 0; const de = document.documentElement, els = bodies.flatMap(b => [b.el, ...b.riders.map(k => k.el)]);
