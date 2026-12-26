@@ -52,11 +52,11 @@ window.RL = window.RL || {};
   /* ---------- plan of the street ---------- */
   P.plan = function (W, H) {
     var N = this, tall = W <= 760 || W / H < .8, S = N.L.S; N.W = W; N.H = H; N.tall = tall;
-    var c = N.c = tall ? Math.min(W * .166, H * .081) : Math.min(W * .096, H * .150), gx = tall ? 3 : 4, gy = tall ? 4 : 3;
-    N.gx = gx; N.gw = gx * c; N.gh = gy * c; N.x0 = W / 2 - N.gw / 2; N.y0 = (tall ? H * .548 : H * .515) - N.gh / 2; N.cy = N.y0 + N.gh / 2;
+    var c = N.c = tall ? Math.min(W * .166, H * (W > 760 ? .095 : .081)) : Math.min(W * .132, H * .212), gx = tall ? 3 : 4, gy = tall ? 4 : 3;
+    N.gx = gx; N.gw = gx * c; N.gh = gy * c; N.x0 = W / 2 - N.gw / 2; N.y0 = (tall ? H * .548 : H * .525) - N.gh / 2; N.cy = N.y0 + N.gh / 2;
     N.zoom = Math.min((tall ? .95 : .80) * W / N.gw, (tall ? .8 : .86) * H / N.gh);
     N.S = (tall ? .60 : .74 * S);
-    var lx = tall ? N.x0 - 13 : N.x0 - Math.min(78, W * .05), TAG = 88, half = 3 * (c + 1) + TAG + 20, mid = (tall ? N.cy : H / 2), g = tall ? 6 : 16, top = tall ? mid - half : -30, bot = tall ? mid + half : H + 30;
+    var lx = tall ? N.x0 - 13 : N.x0 - Math.min(40, W * .021), TAG = 88, half = 3 * (c + 1) + TAG + 20, mid = (tall ? N.cy : H / 2), g = tall ? 6 : 12, top = tall ? mid - half : -30, bot = tall ? mid + half : H + 30;
     N.areas = [[-20, top, lx, mid - g], [W - lx, top, W + 20, mid - g], [-20, mid + g, lx, bot], [W - lx, mid + g, W + 20, bot]];
     /* three squares each; the words take the fourth corner */
     var skip = [3, 2, 1, 0];
@@ -64,8 +64,12 @@ window.RL = window.RL || {};
       var a = N.areas[i], ax = Math.max(0, a[0]), aw = Math.min(W, a[2]) - ax, ay = Math.max(0, a[1]), ah = Math.min(H, a[3]) - ay, k = 0, cells = [];
       if (tall) { var up = i < 2, ty = up ? a[1] + TAG + 8 : a[1] + 7; for (k = 0; k < 3; k++) cells.push([ax + aw / 2, ty + c / 2 + k * (c + 1)]); p.capAt = [ax + (i % 2 ? 5 : 4), up ? a[1] + 6 : ty + 3 * (c + 1) + 5, Math.min(aw - 9, 176)]; }
       else {
-        var bx = ax + (aw - 2 * c) / 2, by = ay + (ah - 2 * c) / 2;
-        for (var q = 0; q < 4; q++) { var cx = bx + (q % 2) * (c + 2) + c / 2, cy = by + (q >> 1) * (c + 2) + c / 2; var cw = Math.max(c - 12, 96); if (q === skip[i]) p.capAt = [i % 2 ? cx + c / 2 - 6 - cw : cx - c / 2 + 6, cy - c / 2 + 5, cw]; else cells.push([cx, cy]); }
+        /* the inner column stands clear of the yard; the outer one may run off the edge of the window */
+        var hem = Math.min(c * .1, Math.max(6, (aw - 2 * c) / 2)), left = i % 2 === 0, by = i < 2 ? a[3] - 2 * c - hem : a[1] + hem;
+        for (var q = 0; q < 4; q++) {
+          var inner = (q % 2 === 1) === left, cx = left ? a[2] - hem - (inner ? .5 : 1.5) * c - (inner ? 0 : 2) : a[0] + hem + (inner ? .5 : 1.5) * c + (inner ? 0 : 2), cy = by + (q >> 1) * (c + 2) + c / 2;
+          if (q === skip[i]) p.capAt = [cx - c * .47, cy - c * .47, c * .94]; else if (inner) cells.unshift([cx, cy]); else cells.push([cx, cy]);          /* the one with something in it goes where it can be seen */
+        }
       }
       p.cap.style.cssText = 'left:' + p.capAt[0] + 'px;top:' + p.capAt[1] + 'px;width:' + p.capAt[2] + 'px'; p.cells = cells; p.mid = [p.capAt[0] + p.capAt[2] / 2, p.capAt[1] + 30];
     });
@@ -73,7 +77,7 @@ window.RL = window.RL || {};
       var q = N.plots[s.plot].cells[s.j]; s.hx = q[0]; s.hy = q[1]; s.el.style.cssText = 'left:' + (q[0] - c / 2) + 'px;top:' + (q[1] - c / 2) + 'px;width:' + c + 'px;height:' + c + 'px';
       if (s.st === 'home') { s.x = s.hx; s.y = s.hy; } else if (s.slot >= 0) { var t = N.slotAt(s.slot, s); s.x = t[0]; s.y = t[1]; s.st = 'laid'; s.z = 0; }
     });
-    N.stage.classList.toggle('tall', tall); N.stage.style.setProperty('--gridh', N.gh + 'px'); N.stage.style.setProperty('--gridy', N.y0 + 'px'); N.stage.style.setProperty('--gridw', N.gw + 'px'); N.stage.style.setProperty('--top', (tall ? top : N.y0) + 'px');
+    N.stage.classList.toggle('tall', tall); N.stage.style.setProperty('--c', c + 'px'); N.stage.style.setProperty('--gridh', N.gh + 'px'); N.stage.style.setProperty('--gridy', N.y0 + 'px'); N.stage.style.setProperty('--gridw', N.gw + 'px'); N.stage.style.setProperty('--top', (tall ? top : N.y0) + 'px');
     if (!N.torch.set) { N.torch.tx = N.torch.x = N.sods[0].hx + c * .3; N.torch.ty = N.torch.y = N.sods[0].hy + c * .2; }
     if (!N.sheet) N.sprites();
   };
@@ -107,7 +111,7 @@ window.RL = window.RL || {};
     N.mask = RL.texture(gl, { canvas: N.words(1000 / Math.max(N.gw, N.gh)), mips: true });
     if (!N.atlasT) N.atlasT = RL.texture(gl, { canvas: N.sheet, mips: true });
     N.px = px; if (!keep && N.gr) { E.freeGround(N.gr); N.gr = null; }
-    N.length();
+    N.length(); N.stale = true;
   };
   P.slotAt = function (i, s) { var N = this, c = N.c; return [N.x0 + (i % N.gx + .5) * c + s.jx * c * .013, N.y0 + ((i / N.gx | 0) + .5) * c + s.jy * c * .013]; };
 
@@ -207,6 +211,7 @@ window.RL = window.RL || {};
   P.frame = function (dt, t, now) {
     var N = this, busy = false, T = N.torch, W = N.W, H = N.H, c = N.c, i; N.at = Math.max(0, t);
     /* once the van has gone, somebody turns a torch on */
+    if (t < -.6) T.on = 0;
     var wantOn = t > -.12 ? 1 : 0; if (N.state === 'dark' && t > -.12) N.state = 'work';
     if (T.on !== wantOn) { T.on += (wantOn - T.on) * Math.min(1, dt * 7); if (Math.abs(T.on - wantOn) < .01) T.on = wantOn; busy = true; }
     /* readers who only scroll: Dick manages */
@@ -249,8 +254,9 @@ window.RL = window.RL || {};
     if (mow > 0 && mow < 1 && N.lastMow !== undefined && Math.abs(mow - N.lastMow) > .0005) { var mx = N.x0 + mow * N.gw, rr = N.crumbs.r; for (i = 0; i < 6; i++) { N.crumbs.emit(mx + rr() * 6, N.y0 + rr() * N.gh, 8, 20 + rr() * 90, (rr() - .5) * 60, 60 + rr() * 120, (1 + rr() * 1.6) * N.S); N.crumbs.d[(N.crumbs.i + N.crumbs.N - 1) % N.crumbs.N * 5 + 4] = .9; } busy = true; }
     N.lastMow = mow;
     /* the plant tags catch the light when the torch comes by */
-    N.plots.forEach(function (p) { var l = Math.round(T.on * 20 * Math.exp(-Math.pow(Math.hypot(T.x - p.mid[0], T.y - p.mid[1]) / (N.tall ? 90 : 170), 2))) / 20; if (l !== p.lit) { p.lit = l; p.cap.style.setProperty('--lit', l); } });
-    N.draw(); return busy;
+    N.plots.forEach(function (p) { var l = Math.round(T.on * 20 * Math.exp(-Math.pow(Math.hypot(T.x - p.mid[0], T.y - p.mid[1]) / (N.tall ? 90 : 1.15 * c), 2))) / 20; if (l !== p.lit) { p.lit = l; p.cap.style.setProperty('--lit', l); } });
+    /* nothing has moved since the last picture: the browser can slide that one up the window by itself */
+    var sig = [day, N.z, mow, T.on, T.x, T.y].join(); if (busy || N.stale || sig !== N.sig) N.draw(); N.sig = sig; N.stale = false; return busy;
   };
 
   /* ---------- light ---------- */

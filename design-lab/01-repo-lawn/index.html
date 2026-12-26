@@ -12,15 +12,6 @@
 </head>
 <body>
 
-<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
-  <symbol id="flag" viewBox="0 0 170 200">
-    <path fill="#000" fill-opacity=".45" d="M22 146 L104 192 C112 184 124 194 136 184 L166 199 C152 210 140 200 128 208 L106 194 Z"/>
-    <path d="M22 147 L106 194" stroke="#000" stroke-opacity=".45" stroke-width="4" fill="none"/><path d="M22 147 L26 6" stroke="#aeb4ac" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-    <path d="M26 6 C44 -2 58 15 76 8 C88 4 94 8 101 7 L98 52 C86 56 78 48 66 53 C50 60 40 47 25 54 Z" fill="#ff2f87"/>
-    <path d="M58 9 C56 24 57 40 55 55 C46 57 38 48 25 54 L26 6 C40 0 48 6 58 9Z" fill="#d81468" opacity=".55"/>
-  </symbol>
-</svg>
-
 <main>
 
   <!-- 1. The lawn, and its collection -->
@@ -54,55 +45,62 @@
   </section>
 
   <!-- 2. What the ground said -->
-  <section id="yard" class="ground" aria-label="The bare yard">
-    <i class="path" data-path aria-hidden="true"></i>
-    <div class="grid">
+  <section id="yard" aria-label="The bare yard">
+    <div class="ground" id="news">
+      <i class="path" data-path aria-hidden="true"></i>
+      <i class="prop" data-prop="pipe"></i>
       <p class="note intro">While we were down here we found out how it happened. We hope that is all right.</p>
-
       <h2 class="say s1">Dick Harper was made Vice President of Communications at Globodyne. Jane, his wife, gave up her job on the strength of it.</h2>
-
-      <div class="flag f1"><svg aria-hidden="true"><use href="#flag"/></svg><p>This is Globodyne as Dick sat down for a live television interview.</p></div>
-
-      <p class="note n1">It came out on the air that the chief executive, Jack McCallister, had quietly sold 80 percent of his shares. Nobody had thought to mention it to Dick.</p>
-
       <i class="prop" data-prop="sign"></i>
       <p class="tag" id="tag-sign">One sign, left over from the election. Nobody has asked for it back.</p>
-
-      <p class="note n2">Mr. McCallister had to leave. He took the helicopter.</p>
-
-      <div class="flag f2"><svg aria-hidden="true"><use href="#flag"/></svg><p>This is Globodyne as Dick stood up.</p></div>
-      <i class="zero" data-rake="0"></i>
-
-      <p class="say s2">The Harpers&rsquo; savings were all in Globodyne stock. So were everybody&rsquo;s pensions.</p>
-      <p class="say big s3">Their house is now worth less than they owe on it. A house is heavy, so we were sent for the lawn.</p>
     </div>
 
-    <div class="work">
-      <h2 class="say">They did look for work.</h2>
-      <ol class="stones">
-        <li><p>Dick applied for a post, along with a hundred other men in his suit.</p></li>
-        <li><p>He greeted customers at KostMart, until the incident with a customer.</p></li>
-        <li><p>Jane taught a fitness class. The client is recovering.</p></li>
-        <li><p>She lent her face to a cosmetics trial. It swelled. We did not stare.</p></li>
-      </ol>
-    </div>
-
-    <div class="evening">
-      <i class="prop" data-prop="collar"></i>
-      <p class="tag" id="tag-collar">One shock collar, the dog&rsquo;s. Still on, as we discovered.</p>
-      <div class="receipt" role="group" aria-label="Receipt, customer copy">
-        <p class="r-head">Kindly &amp; Sons, Landscapers<br><span>Customer&rsquo;s copy</span></p>
-        <dl>
-          <div><dt>Lawn, front, 1</dt><dd>collected</dd></div>
-          <div><dt>&ldquo;Nice&rdquo;, 1</dt><dd>left with you</dd></div>
-          <div><dt>Dandelions, 5</dt><dd>collected in error</dd></div>
-          <div><dt>Worm, 1</dt><dd>apologised to</dd></div>
-        </dl>
-        <p>Reason for repossession (we are so sorry): payment.</p>
-        <p>Customer&rsquo;s remarks: <q>I didn&rsquo;t know they could do that.</q></p>
-        <p>Our remarks: Nor did we. We looked it up.</p>
+    <!-- the share price, staked out across the yard: scroll plants it -->
+    <div class="scene" id="price">
+      <div class="stage ground" id="stage-c">
+        <i class="zero" data-rake="0" aria-hidden="true"></i>
+        <canvas id="flags" aria-hidden="true"></canvas>
+        <p class="sr">A row of pink survey flags crosses the yard with builder&rsquo;s string tied from one to the next. The first few stand level. Then each is planted lower than the last, and the final one is lying flat in the dirt.</p>
+        <p class="say sat">This is Globodyne as Dick sat down for a live television interview.</p>
+        <div class="aired">
+          <p class="say" data-from="fall">It came out on the air that the chief executive, Jack McCallister, had quietly sold 80 percent of his shares. Nobody had thought to mention it to Dick.</p>
+          <p class="say" data-from="left">Mr. McCallister had to leave. He took the helicopter.</p>
+        </div>
+        <p class="say stood" data-from="end">This is Globodyne as Dick stood up.</p>
       </div>
-      <p class="say last">We locked the van at six and went home.</p>
+    </div>
+
+    <div class="ground" id="rest">
+      <div class="work">
+        <p class="say">The Harpers&rsquo; savings were all in Globodyne stock. So were everybody&rsquo;s pensions.</p>
+        <h2 class="say big">They did look for work.</h2>
+        <ol class="stones">
+          <li><p>Dick applied for a post, along with a hundred other men in his suit.</p></li>
+          <li><p>He greeted customers at KostMart, until the incident with a customer.</p></li>
+          <li><p>Jane taught a fitness class. The client is recovering.</p></li>
+          <li><p>She lent her face to a cosmetics trial. It swelled. We did not stare.</p></li>
+        </ol>
+      </div>
+
+      <div class="evening">
+        <p class="say big house">Their house is now worth less than they owe on it. A house is heavy, so we were sent for the lawn.</p>
+        <i class="prop" data-prop="worm"></i>
+        <i class="prop" data-prop="collar"></i>
+        <p class="tag" id="tag-collar">One shock collar, the dog&rsquo;s. Still on, as we discovered.</p>
+        <div class="receipt" role="group" aria-label="Receipt, customer copy">
+          <p class="r-head">Kindly &amp; Sons, Landscapers<br><span>Customer&rsquo;s copy</span></p>
+          <dl>
+            <div><dt>Lawn, front, 1</dt><dd>collected</dd></div>
+            <div><dt>&ldquo;Nice&rdquo;, 1</dt><dd>left with you</dd></div>
+            <div><dt>Dandelions, 5</dt><dd>collected in error</dd></div>
+            <div><dt>Worm, 1</dt><dd>apologised to</dd></div>
+          </dl>
+          <p>Reason for repossession (we are so sorry): payment.</p>
+          <p>Customer&rsquo;s remarks: <q>I didn&rsquo;t know they could do that.</q></p>
+          <p>Our remarks: Nor did we. We looked it up.</p>
+        </div>
+        <p class="say big last">We locked the van at six and went home.</p>
+      </div>
     </div>
   </section>
 
@@ -157,6 +155,7 @@
 <script defer src="js/engine.js"></script>
 <script defer src="js/lawn.js"></script>
 <script defer src="js/props.js"></script>
+<script defer src="js/price.js"></script>
 <script defer src="js/night.js"></script>
 <script defer src="js/painter.js"></script>
 <script defer src="js/main.js"></script>
